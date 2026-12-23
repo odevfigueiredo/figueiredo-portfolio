@@ -1,6 +1,16 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { projects, personal } from '../src/data/portfolio.js';
+import { getPortfolioData, techOrbit } from '../src/data/portfolio.js';
+
+const { projects, personal } = getPortfolioData();
+test.beforeEach(({page}) => {
+  page.on('pageerror', error => { throw error; });
+});
+const openSite = async (page, suffix = '') => {
+  await page.goto('./' + suffix);
+  await expect(page.locator('main h1')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+};
 
 async function images(page) {
   await page.evaluate(async () => {
@@ -18,144 +28,217 @@ async function audit(page) {
   expect(violations.map(v => [v.id, v.nodes.map(n => [n.target, n.failureSummary])])).toEqual([]);
 }
 
+
+async function checkBounds(page, selector) {
+  const overflow = await page.locator(selector).evaluateAll(nodes => nodes.flatMap(node => {
+    const rect = node.getBoundingClientRect();
+    if (!rect.width || (rect.left >= -1 && rect.right <= innerWidth + 1)) return [];
+    return [node.tagName + '.' + node.className + ' ' + Math.round(rect.left) + '–' + Math.round(rect.right)];
+  }));
+  expect(overflow).toEqual([]);
+}
+
 for (const width of [320, 390, 720, 768, 912, 1366, 1920]) {
   test('layout ' + width, async ({ page }) => {
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    page.on('response', res => { if (res.status() >= 400) errors.push(res.url()); });
-    await page.setViewportSize({width, height: 850});
-    await page.goto('./');
-    await expect(page.locator('h1')).toHaveText(/Jonatha.*Figueiredo/);
-    await page.locator('#projects .text-button').click();
-    for (const lang of ['pt-BR', 'en']) {
-      await page.locator('button[lang="' + lang + '"]').click();
-      await images(page);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      expect(await page.locator('h1').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
-      expect(await page.locator('header').evaluate(header => {
-        const nav = header.querySelector('nav').getBoundingClientRect();
-        return !nav.width || (nav.right < header.querySelector('.tools').getBoundingClientRect().left
-          && nav.left > header.querySelector('.brand').getBoundingClientRect().right);
-      })).toBeTruthy();
-    }
-    expect(errors).toEqual([]);
+    await page.setViewportSize({ width, height: 844 });
+    await openSite(page);
+    await images(page);
+    await expect(page.locator('.brand')).toHaveAttribute('src', './odevfigueiredo.svg');
+    await expect(page.locator('.planet-orbit-icon')).toHaveCount(8);
+    await expect(page.locator('.project-card')).toHaveCount(14);
+    await expect(page.locator('.mockup.both')).toHaveCount(5);
+    await expect(page.locator('.mockup img')).toHaveCount(13);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+    await expect(page.locator('.planet-stage')).toBeInViewport();
+    await expect(page.locator('.hero-title')).toHaveCSS('opacity', '1');
+    await checkBounds(page, 'header button, .hero-title span, .hero-actions button, .planet-orbit-icon, .project-card, .project-filter-button, .tech-matrix-chip, .contact-link, form, .timeline-item');
+    expect(await page.locator('.hero-title span').last().evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThan(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
 
-test('idioma, persistência e link em inglês', async ({ page }) => {
-  await page.goto('./');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await page.getByRole('button', {name: 'English'}).click();
-  await expect(page).toHaveTitle(/Full-Stack Developer/);
-  await page.goto('./');
+test('idioma, persistência e link direto', async ({ page }) => {
+  await openSite(page);
+  await page.getByTitle('English').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await page.goto('?lang=pt-BR#about');
-  await expect(page.getByText('Sobre mim', {exact: false})).toBeInViewport();
-  await page.goto('?lang=en#wikiai');
-  await expect(page.getByRole('dialog')).toContainText('ZIM collections');
-  await page.keyboard.press('Escape');
-  await expect(page).toHaveURL(/#projects$/);
-  await expect(page.getByRole('button', {name: 'WikiAI Offline'})).toBeInViewport();
+  await expect(page.locator('h1')).toContainText(/Jonatha\s*Figueiredo/);
+  await expect(page.locator('#home')).toContainText('Full-Stack Developer');
+  await expect(page).toHaveURL(/lang=en/);
+  await openSite(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await openSite(page, '?lang=pt-BR#wikiai');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.locator('h1')).toHaveText('WikiAI Offline');
+  await page.getByTitle('English').click();
+  await expect(page.locator('main')).toContainText('About the project');
+  await expect(page).toHaveURL(/lang=en#wikiai$/);
 });
 
-test('menu móvel e navegação por teclado', async ({page}) => {
-  await page.setViewportSize({width: 390, height: 844});
-  await page.goto('./');
-  const button = page.locator('.menu-button');
-  await button.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('nav a').first()).toBeFocused();
+test('navegação móvel e teclado', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openSite(page);
+  await page.getByRole('navigation').getByRole('button',{name: 'Perfil'}).click();
+  await expect(page.locator('#about h2')).toBeInViewport();
+  await page.getByRole('navigation').getByRole('button',{name: 'Projetos'}).click();
+  await expect(page.locator('#projects h2')).toBeInViewport();
+  await page.locator('.project-card button').first().press('Enter');
+  await expect(page.locator('h1')).toHaveText('Survival Server');
+  await expect(page.locator('h1')).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(button).toBeFocused();
-  await button.click();
-  await page.getByRole('link', {name:'Contato'}).click();
-  await expect(page.locator('nav')).toBeHidden();
-  await expect(page.locator('form')).toBeInViewport();
-  await page.locator('footer a').click();
-  await expect(page.locator('h1')).toBeInViewport();
+  await expect(page.locator('#projects')).toBeFocused();
+  await page.getByRole('navigation').getByRole('button',{name: 'Início'}).click();
+  await expect(page.locator('.hero-title')).toBeInViewport();
 });
 
-test('filtros, histórico, foco e próxima ficha', async ({page}) => {
-  await page.goto('./');
-  await page.getByRole('link', {name:'Ver projetos'}).click();
-  await expect(page.locator('article')).toHaveCount(3);
-  await page.getByRole('button',{name:'Ver todos'}).click();
-  for (const [type, name] of [['web','Web'], ['mobile','Mobile'], ['infra','Infraestrutura']]) {
-    await page.getByRole('button',{name, exact:true}).click();
-    await expect(page.locator('article button')).toHaveText(projects.filter(p => p.types.includes(type)).map(p => p.title));
+test('filtros, histórico e próxima ficha', async ({ page }) => {
+  await openSite(page, '#projects');
+  const filters = page.locator('.project-filter-button');
+  for (const [i, key] of ['all','web','mobile','infra','data','desktop','web'].entries()) {
+    const filter = filters.nth(i === 6 ? 1 : i);
+    await filter.click();
+    await expect(filter).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('.project-card')).toHaveCount(projects.filter(p=>key==='all'||p.types.includes(key)).length);
   }
-  await page.getByRole('button',{name:'English'}).click();
-  await expect(page.locator('article')).toHaveCount(2);
-  const first = page.locator('article button').first();
-  await first.click();
-  await expect(page.locator('dialog')).toContainText('Survival Server');
-  await page.getByRole('button',{name:'Next project'}).click();
-  await expect(page.locator('dialog')).toContainText('Backup Guardian');
+  await page.getByTitle('English').click();
+  await expect(filters.nth(1)).toHaveAttribute('aria-pressed','true');
+  await page.locator('.project-card button').first().click();
+  await expect(page.locator('h1')).toHaveText('Survival Server');
+  await page.locator('main').getByRole('button',{name:/Next/}).click();
+  await expect(page.locator('h1')).toHaveText('WikiAI Offline');
   await page.goBack();
-  await expect(page.locator('dialog')).toHaveCount(0);
-  await expect(first).toBeFocused();
-  await page.goForward();
-  await expect(page.locator('dialog')).toContainText('Backup Guardian');
-  await page.getByRole('button',{name:'Close'}).click();
-  await expect(page.locator('dialog')).toHaveCount(0);
+  await expect(page.locator('h1')).toHaveText('Survival Server');
+  await page.goBack();
+  await expect(filters.nth(1)).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#projects h2')).toBeInViewport();
 });
 
-test('telas originais, mockups, fotos e repositórios', async ({page}) => {
-  await page.goto('./');
-  await page.locator('#projects .text-button').click();
-  for (const p of projects) {
-    await page.getByRole('button',{name:p.title,exact:true}).click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toContainText(p.pt.detail);
-    if(p.photo && p.desktop) await dialog.locator('summary').click();
+test('14 estudos em tela estreita, capturas originais e repositórios', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({width: 320, height: 740});
+  for (const project of getPortfolioData('en').projects) {
+    await openSite(page, '?lang=en#' + project.slug);
+    await expect(page.locator('h1')).toHaveText(project.title);
     await images(page);
+    await checkBounds(page, '.case-panel, .case-mini, .mockup, .feature-row, h1, .screen-links a, main button, .tech-card');
+    if (project.repo) await expect(page.locator('main a[href*="github.com"]')).toHaveAttribute('href', project.repo);
     for (const type of ['desktop','mobile']) {
-      if (!p[type]) continue;
-      await expect(dialog.locator('.' + type + ' img')).toHaveAttribute('src', './project-screenshots/' + p[type]);
-      await expect(dialog.locator('a[href="./project-screenshots/' + p[type] + '"]')).toHaveCount(1);
+      if (!project[type]) continue;
+      const src = './project-screenshots/' + project[type];
+      await expect(page.locator('.mockup .' + type + ' img')).toHaveAttribute('src',src);
+      await expect(page.locator('.screen-links a[href="' + src + '"]')).toHaveCount(1);
     }
-    if (p.repo) await expect(dialog.locator('.primary')).toHaveAttribute('href', personal.github + '/' + p.repo);
-    else await expect(dialog.locator('.primary')).toHaveCount(0);
-    await page.keyboard.press('Escape');
-    await expect(dialog).toHaveCount(0);
   }
 });
 
-test('contato valida campos e copia o e-mail sem transmitir o formulário', async ({page}) => {
+test('validação, copiar e-mail e envio interceptado antes de sair do navegador', async ({page}) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
-    value: { writeText(value) { window.copied = value; } },
+    value: { writeText: async value => { window.copied = value; } },
   }));
-  await page.goto('./#contact');
-  await page.locator('form button').click();
-  await expect(page.locator('input[name=name]')).toBeFocused();
-  await page.locator('input[name=name]').fill('Teste');
-  await page.locator('input[name=email]').fill('sem-arroba');
-  await page.locator('textarea').fill('Mensagem de teste');
-  expect(await page.locator('form').evaluate(form => form.checkValidity())).toBeFalsy();
-  await page.locator('input[name=email]').fill('teste@example.com');
-  expect(await page.locator('form').evaluate(form => form.checkValidity())).toBeTruthy();
-  await expect(page.locator('.email a')).toHaveAttribute('href', 'mailto:' + personal.email);
-  await page.locator('.email button').click();
+  let payload;
+  await page.route('https://formsubmit.co/**', async route => {
+    payload = new URLSearchParams(route.request().postData());
+    // WebKit cannot fulfill a mocked 303. Simulate the return to the supplied URL.
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/html',
+      body: '<script>location.replace(' + JSON.stringify(payload.get('_next')) + ')</script>',
+    });
+  });
+  await openSite(page, '?lang=pt#contact');
+  await page.getByRole('button', {name:'Copiar e-mail'}).click();
   await expect(page.getByRole('status')).toHaveText('E-mail copiado');
   expect(await page.evaluate(() => window.copied)).toBe(personal.email);
+  await page.locator('form button').click();
+  expect(payload).toBeUndefined();
+  expect(await page.locator('form').evaluate(el => el.checkValidity())).toBe(false);
+  await page.locator('[name="name"]').fill('Teste');
+  await page.locator('[name="email"]').fill('teste@example.org');
+  await page.locator('textarea').fill('Mensagem de teste');
+  await expect(page.locator('form')).toHaveAttribute('action','https://formsubmit.co/' + personal.email);
+  await page.locator('form button').click();
+  await expect(page.locator('h1')).toHaveText('Mensagem recebida!');
+  expect(payload.get('message')).toBe('Mensagem de teste');
+  await page.locator('main button').first().click();
+  await expect(page.locator('#home')).toBeVisible();
 });
 
 test('conteúdo funciona com armazenamento desativado', async ({page}) => {
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {get(){throw new Error('blocked');}}));
-  await page.goto('./?lang=en');
+  await openSite(page);
+  await page.getByTitle('English').click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
-  await page.getByRole('button',{name:'Português do Brasil'}).click();
+  await page.getByTitle('Português do Brasil').click();
   await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
 });
 
-test('WCAG A e AA em português e inglês, inclusive com diálogo aberto', async ({page}) => {
-  await page.goto('./');
-  await page.locator('#projects .text-button').click();
+test('acessibilidade WCAG A e AA em português e inglês', async ({page}) => {
+  test.setTimeout(90000);
+  await openSite(page);
+  await expect(page.locator('.hero-title')).toHaveCSS('opacity','1');
   await audit(page);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button',{name:'English'}).click();
+  await page.setViewportSize({width:390,height:844});
+  await page.getByTitle('English').click();
   await audit(page);
-  await page.locator('article button').first().click();
-  await page.locator('dialog').waitFor();
+  await openSite(page, '?lang=en#fintrack');
+  await expect(page.locator('main > section')).toHaveCSS('opacity','1');
   await audit(page);
+  await page.locator('pre').focus();
+  await expect(page.locator('pre')).toBeFocused();
+  await page.locator('.skip-link').press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('h1')).toHaveText('FinTrack');
+});
+
+test('planeta sem WebGL e preferência de reduzir movimento', async ({page}) => {
+  await page.addInitScript(() => {
+    const native = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type,...args) {
+      return type === 'webgl2' ? null : native.call(this, type, ...args);
+    };
+  });
+  await openSite(page);
+  await expect(page.locator('.planet-fallback')).toHaveCSS('opacity','1');
+  await expect(page.locator('.planet-orbit-node').first()).toHaveCSS('animation-play-state','paused');
+  const coords = await page.locator('.planet-orbit-node').evaluateAll(nodes => nodes.map(n=>getComputedStyle(n).transform));
+  expect(new Set(coords).size).toBe(8);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await expect(page.locator('.planet-orbit-node').first()).toHaveCSS('animation-play-state','running');
+});
+
+test('3D, oito órbitas em movimento, ponteiro e pausa', async ({page, browserName}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await openSite(page);
+  const stage = page.locator('.planet-stage');
+  const nodes = stage.locator('.planet-orbit-node');
+  await expect(nodes).toHaveCount(techOrbit.length);
+  expect(await nodes.evaluateAll(els => els.map(n=>n.title))).toEqual(techOrbit.map(t=>t.label));
+  if (browserName === 'chromium') {
+    await expect(stage).toHaveAttribute('data-renderer','webgl',{timeout:15000});
+    await expect(stage.locator('canvas')).toBeVisible();
+    expect(await stage.locator('canvas').evaluate(el=>el.getContext('webgl2').drawingBufferWidth)).toBeGreaterThan(250);
+  }
+  await expect(page.locator('.particle')).toHaveCount(34);
+  await page.mouse.move(50,250);
+  await expect(page.locator('html')).toHaveCSS('--mouse-x','50px');
+  const positions = () => nodes.evaluateAll(els => els.map(n=>getComputedStyle(n).transform));
+  const start = await positions();
+  await expect.poll(async () => (await positions()).every((pos,i)=>pos!==start[i])).toBe(true);
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  await expect(page.locator('.cursor-spotlight')).toHaveCSS('display','none');
+  await page.waitForTimeout(200);
+  const paused = await positions();
+  await page.waitForTimeout(300);
+  expect(await positions()).toEqual(paused);
+  if (browserName === 'chromium') {
+    const canvas = stage.locator('canvas');
+    await canvas.evaluate(el => {
+      window.lose = el.getContext('webgl2').getExtension('WEBGL_lose_context');
+      window.lose.loseContext();
+    });
+    await expect(stage).toHaveAttribute('data-renderer','fallback');
+    await expect(stage.locator('.planet-fallback')).toHaveCSS('opacity','1');
+    await page.evaluate(() => window.lose.restoreContext());
+    await expect(stage).toHaveAttribute('data-renderer','webgl');
+    await expect(canvas).toBeVisible();
+  }
 });

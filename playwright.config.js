@@ -9,7 +9,10 @@ export default defineConfig({
   reporter: 'list',
   projects: ['chromium', 'firefox', 'webkit'].map(browserName => ({
     name: browserName,
-    use: { browserName },
+    use: {
+      browserName,
+      launchOptions: browserName === 'chromium' ? { args: ['--enable-unsafe-swiftshader'] } : {},
+    },
   })),
   use: {
     baseURL,

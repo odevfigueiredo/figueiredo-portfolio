@@ -1,20 +1,3 @@
-.section-title, .detail-heading, .detail-actions {
-  display: flex; justify-content: space-between; align-items: center; gap: 16px;
-}
-.section-title { margin-bottom: 32px }
-.text-button { gap: 10px; font-size: 14px; font-weight: 700; min-height: 40px; white-space: nowrap }
-.text-button svg { color: var(--accent); transition: transform .25s }
-.text-button:hover svg { transform: translateX(4px) }
-.project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 40px 22px }
-.project-grid article { position: relative }
-.project-grid h3 { margin: 18px 0 6px; font-size: 22px }
-.project-grid button { width: 100%; display: flex; align-items: center; justify-content: space-between; letter-spacing: inherit; text-align: left }
-.project-grid button::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 12px }
-.project-grid button:focus-visible { outline: none }
-.project-grid button:focus-visible::after { outline: 2px solid white; outline-offset: 6px }
-.project-grid button svg { transition: transform .25s, color .25s }
-.project-grid article:hover button svg { transform: translate(2px,-2px); color: var(--accent) }
-.project-grid article p { font-size: 15px; line-height: 1.6 }
 .mockup, .scene { width: 100%; aspect-ratio: 1.55; object-fit: cover; border-radius: 13px }
 .mockup {
   position: relative;
@@ -49,56 +32,9 @@ article:hover .devices { transform: scale(1.035) }
 .mobile img { border-radius: 2.1cqw; width: 100%; aspect-ratio: .46; object-fit: cover; object-position: top }
 .tall .mobile { width: 25%; right: 37.5%; bottom: 9% }
 .wide .desktop { width: 76%; left: 12% }
-.filters, .archive, .archive a, .tags, .screen-links, .screen-links a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
-.filters { margin-bottom: 26px }
-.filters button, .tags span { font-size: 14px; font-weight: 600; border-radius: 7px; padding: 9px 15px; border: 1px solid #3d3d41 }
-.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
-.filters button:hover { border-color: white }
-.archive { margin-top: 36px; gap: 18px 32px; font-size: 15px }
-.archive h3 { width: 100% }
-.archive a, .screen-links a, summary { color: #c5c5ca }
-.archive a:hover, .screen-links a:hover, summary:hover { color: white }
 
-dialog {
-  width: min(725px,92vw); max-width: none; max-height: 90dvh;
-  scrollbar-color: #505055 #111113; overscroll-behavior: contain;
-  border-radius: 16px; padding: 0; color: var(--ink);
-  background: #111113; border: 1px solid #39393d;
-}
-dialog::backdrop { background: #000b; backdrop-filter: blur(6px) }
-.detail-heading { padding: 14px 22px; position: sticky; top: 0; z-index: 2; background: #111113; border-bottom: 1px solid var(--line) }
-.detail-heading h2 { font-size: 28px }
-.detail-heading button { display: grid; place-items: center; min-width: 38px; height: 38px; border-radius: 50%; background: #242427 }
-.detail-heading button:hover { background: #3c3c40 }
-.detail > .mockup, .detail > .scene { border-radius: 0; aspect-ratio: 1.6 }
-.detail .desktop img, .detail .mobile img { aspect-ratio: auto; height: auto }
-.detail .desktop { bottom: 50%; transform: translateY(50%); width: 68% }
-.detail .wide .desktop { left: 16% }
-.detail .mobile { bottom: 10%; width: 20% }
-.detail .tall .mobile { width: 25%; bottom: 50%; transform: translateY(50%) }
-.detail-body { padding: 26px }
-.screen-links { justify-content: center; gap: 28px; margin-bottom: 22px; font-weight: 600; font-size: 14px }
-.screen-links a { gap: 7px; min-height: 32px }
-.tags:not(:empty), details { margin-top: 18px }
-.tags span { padding: 5px 9px; color: #cfcfd2; font-size: 13px }
-summary { cursor: pointer; font-size: 14px; padding-block: 8px }
-.scene { aspect-ratio: 16/9 }
-article .scene { aspect-ratio: 1.55 }
-.detail-actions { margin-top: 26px; flex-wrap: wrap }
-@media (max-width: 960px) {
-  .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
-}
-@media (max-width: 720px) {
-  .project-grid { grid-template-columns: minmax(0,1fr); gap: 31px }
-  .section-title { margin-bottom: 22px; gap: 8px }
-  .section-title h2 { max-width: 65% }
-  .text-button { font-size: 13px; gap: 5px }
-  .filters { gap: 7px }
-  .filters button { padding: 9px; font-size: 13px }
-  .detail-heading { padding: 12px 16px }
-  .detail-heading h2 { font-size: 23px }
-  .detail-body { padding: 18px }
-  .detail-body p { font-size: 15px }
-  .detail-actions { gap: 10px }
-  .detail-actions .primary { gap: 7px; padding-inline: 12px }
-}
+.scene { height: auto; }
+.case-panel .scene { aspect-ratio: 16/9; }
+.screen-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.screen-links a { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #ffffff24; padding: 9px 14px; border-radius: 12px; color: white; font-size: .875rem; }
+.screen-links a:hover { border-color: #ff6a64; background-color: #ff30291a; }

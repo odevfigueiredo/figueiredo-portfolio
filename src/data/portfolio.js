@@ -1,149 +1,646 @@
-export const personal = {
-  name: 'Jonatha Figueiredo',
-  email: 'jon.setup.comercial@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/jonathafigueiredo/',
-  github: 'https://github.com/odevfigueiredo',
+import { personal, projects as catalog } from './catalog.js';
+import { copy } from './copy.js';
+
+const sharedProjects = {
+  treasurylegends: {
+    slug: 'treasurylegends',
+    title: 'TreasuryLegends',
+    preview: 'game',
+    featured: true,
+    repo: null,
+    tech: ['Expo', 'React Native', 'React', 'react-native-svg', 'OCR', 'IAP'],
+    year: '2026',
+    code: `const forgeReceipt = async (asset) => {
+  const parsed = await receiptScanner.extractInvestmentData(asset);
+  const reward = progression.calculateReward(parsed.amount);
+
+  player.addExperience(reward.xp);
+  inventory.add(reward.item);
+  missions.advance('investment-proof');
+};`,
+  },
+  fintrack: {
+    slug: 'fintrack',
+    title: 'FinTrack',
+    preview: 'finance',
+    repo: 'https://github.com/odevfigueiredo/fintrack',
+    tech: ['TypeScript', 'Next.js', 'React Native', 'Expo', 'Node.js', 'Prisma', 'MySQL'],
+    year: '2026',
+    code: `type Transaction = {
+  amount: number;
+  category: string;
+  kind: 'income' | 'expense';
 };
 
-export const projects = [
-  {
-    slug: 'survivalserver', title: 'Survival Server', repo: 'SurvivalServer',
-    types: ['infra', 'web'], tech: ['Python', 'Linux', 'Raspberry Pi', 'SQLite'],
-    desktop: 'survival-desktop.png', mobile: 'survival-mobile.png', photo: 'survival',
-    color: '#793039',
-    pt: {
-      summary: 'Biblioteca e serviços para a família na rede de casa.',
-      detail: 'Queria que a família pudesse acessar mapas, arquivos e enciclopédias mesmo quando a internet caísse. Reuni a busca, as contas de acesso e o catálogo em um servidor local. Pelo painel Ruby, dá para abrir os serviços disponíveis, consultar avisos e acompanhar o estado do servidor.',
-      alt: 'Um pequeno servidor doméstico conectado por cabo de rede',
-    },
-    en: {
-      summary: 'A digital library and services for the home network.',
-      detail: 'I wanted my family to have access to maps, files and encyclopedias even during internet outages. I put search, user accounts and the catalog on a local server. The Ruby dashboard lets the family open services, read notices and check the server’s status.',
-      alt: 'A small home server connected via Ethernet',
-    },
+const balance = transactions.reduce((total, item) => {
+  return item.kind === 'income' ? total + item.amount : total - item.amount;
+}, 0);`,
   },
-  {
-    slug: 'wikiai', title: 'WikiAI Offline', repo: 'WikiAIOffline',
-    types: ['mobile', 'web'], tech: ['Kotlin', 'Android', 'ZIM'],
-    desktop: 'wiki-desktop.webp', mobile: 'wiki-mobile.webp', photo: 'wiki',
-    color: '#225666',
-    pt: {
-      summary: 'Pesquisa em enciclopédias com IA no próprio Android.',
-      detail: 'O aplicativo abre acervos ZIM e processa as perguntas no celular. Quem pesquisa pode comparar a resposta com os trechos dos artigos que serviram de fonte. Também criei um painel web para consultar a biblioteca em outros aparelhos na mesma rede.',
-      alt: 'Uma pessoa consulta a biblioteca em um tablet sobre uma mesa de estudos',
-    },
-    en: {
-      summary: 'Search encyclopedias with AI running directly on Android.',
-      detail: 'The app opens ZIM collections and processes questions on the phone. Readers can compare an answer with the passages it draws on. I also built a web dashboard so other devices on the same network can access the library.',
-      alt: 'Someone browsing the library on a tablet at a study desk',
-    },
+  fitplanner: {
+    slug: 'fitplanner',
+    title: 'FitPlanner',
+    preview: 'fitness',
+    repo: 'https://github.com/odevfigueiredo/fitplanner',
+    tech: ['TypeScript', 'Next.js', 'React Native', 'Expo', 'Node.js', 'Express', 'Prisma', 'MySQL'],
+    year: '2026',
+    code: `const workoutSession = await api.sessions.create({
+  workoutId,
+  exercises: completedSets.map((set) => ({
+    exerciseId: set.exerciseId,
+    reps: set.reps,
+    loadKg: set.loadKg,
+    perceivedEffort: set.rpe,
+  })),
+});`,
   },
-  {
-    slug: 'arca', title: 'Arca Offline', repo: 'ArcaOffline',
-    types: ['mobile', 'web'], tech: ['Android', 'Java', 'HTTP'],
-    desktop: 'arca-desktop.png', mobile: 'arca-mobile.png', color: '#414559',
-    pt: {
-      summary: 'Cofre de documentos e contatos com acesso offline.',
-      detail: 'Organizei os registros da família por nome e categoria para facilitar a busca de documentos no celular. O Android autoriza uma sessão no navegador para editar os dados pela rede local. Uma cópia protegida por senha permite transferir o acervo para outro aparelho.',
-    },
-    en: {
-      summary: 'An offline vault for family documents and contacts.',
-      detail: 'I organized family records by name and category to make files easier to find on a phone. The Android app authorizes a browser session for editing over the local network. A password-protected backup makes it possible to move the collection to another device.',
-    },
+  etl: {
+    slug: 'etl-ia-generativa-python',
+    title: 'Generative AI ETL Pipeline',
+    preview: 'code',
+    repo: 'https://github.com/odevfigueiredo/etl-ia-generativa-python',
+    tech: ['Python', 'ETL', 'GitHub Actions', 'CI'],
+    year: '2026',
+    code: `def transform_customer(row):
+    return {
+        "name": row["name"].strip().title(),
+        "segment": classify_segment(row["score"]),
+        "message": generate_message(row),
+    }`,
   },
-  {
-    slug: 'backupguardian', title: 'Backup Guardian', repo: 'BackupGuardian',
-    types: ['infra'], tech: ['Python', 'Linux', 'Windows'],
-    desktop: 'backup.png', photo: 'backup', color: '#314e7b',
-    pt: {
-      summary: 'Verificação e restauração de backups no Windows e Linux.',
-      detail: 'Ao salvar uma pasta, registro a estrutura e uma assinatura SHA-256 de cada arquivo. Antes de restaurar, o usuário pode conferir o que mudou, o que sumiu e o que apareceu na cópia. O processo funciona pelo terminal e pela interface gráfica.',
-      alt: 'Um SSD externo ligado ao notebook durante um backup',
-    },
-    en: {
-      summary: 'Verify and restore backups on Windows and Linux.',
-      detail: 'When saving a folder, the tool records its structure and a SHA-256 digest for each file. Before restoring it, users can check for changed, missing and unexpected files. Both the command line and the graphical interface support this workflow.',
-      alt: 'An external SSD plugged into a laptop during a backup',
-    },
+  skyline: {
+    slug: 'skyline-oled-pegasus',
+    title: 'skylineOLED Pegasus Frontend',
+    preview: 'portfolio',
+    repo: 'https://github.com/odevfigueiredo/skylineOLED-pegasus-frontend',
+    tech: ['QML', 'JavaScript', 'Pegasus Frontend', 'UI Design'],
+    year: '2026',
+    code: `FocusScope {
+  id: gameShelf
+  Keys.onRightPressed: collectionView.incrementCurrentIndex()
+  Keys.onLeftPressed: collectionView.decrementCurrentIndex()
+}`,
   },
-  {
-    slug: 'fintrack', title: 'FinTrack', repo: 'fintrack',
-    types: ['web', 'mobile'], tech: ['TypeScript', 'Next.js', 'React Native', 'Prisma'],
-    desktop: 'fintrack-desktop-dashboard.png', mobile: 'fintrack-android-dashboard.png', color: '#235966',
-    pt: {
-      summary: 'Receitas, despesas e metas no computador e no celular.',
-      detail: 'Criei uma API compartilhada para que os dois aplicativos usem os mesmos lançamentos. O painel mostra o saldo do mês e o progresso de cada meta. Filtros por período, categoria e tipo ajudam a descobrir para onde foi o dinheiro.',
-    },
-    en: {
-      summary: 'Track income, expenses and goals on the web and mobile.',
-      detail: 'I built a shared API so both clients work with the same transactions. The dashboard shows the monthly balance and progress toward each goal. Filters by date, category and transaction type make spending easier to understand.',
-    },
+  windeckos: {
+    slug: 'windeckos-script',
+    title: 'WinDeckOS Script',
+    preview: 'terminal',
+    repo: 'https://github.com/odevfigueiredo/WinDeckOS-script',
+    tech: ['Batch', 'Windows', 'Steam', 'Controller UX'],
+    year: '2026',
+    code: `@echo off
+set STEAM_BIG_PICTURE=1
+start "" "steam://open/bigpicture"
+timeout /t 3 > nul
+echo Controller-first session ready`,
   },
-  {
-    slug: 'fitplanner', title: 'FitPlanner', repo: 'fitplanner',
-    types: ['web', 'mobile'], tech: ['TypeScript', 'Next.js', 'Expo', 'Node.js'],
-    desktop: 'fitplanner-desktop-dashboard.png', mobile: 'fitplanner-android-dashboard.png', color: '#275441',
-    pt: {
-      summary: 'Planejamento de treinos e histórico de exercícios.',
-      detail: 'O planejamento começa com a escolha dos exercícios, séries, repetições e cargas. Depois do treino, os registros alimentam gráficos de evolução. Compartilhei a API, os tipos e as regras de validação entre a web e o aplicativo móvel.',
-    },
-    en: {
-      summary: 'Plan workouts and keep an exercise log.',
-      detail: 'Planning starts with exercises, sets, reps and target weights. After each session, the records feed progress charts. I shared the API, types and validation rules between the web and mobile apps.',
-    },
+  cofrinho: {
+    slug: 'cofrinho-multimoedas-java',
+    title: 'Cofrinho Multimoedas',
+    preview: 'dashboard',
+    repo: 'https://github.com/odevfigueiredo/cofrinho-multimoedas-java',
+    tech: ['Java', 'OOP', 'Console App'],
+    year: '2025',
+    code: `public abstract class Currency {
+  protected double value;
+
+  public abstract double convertToBrl();
+  public abstract String getName();
+}`,
   },
-  {
-    slug: 'financequest', title: 'Finance Quest', repo: 'financequest',
-    types: ['mobile'], tech: ['JavaScript', 'React Native', 'Expo'],
-    mobile: 'financequest.png', color: '#055344',
-    pt: {
-      summary: 'Educação financeira com missões e evolução de personagem.',
-      detail: 'Combinei guias de investimentos com a progressão de um RPG. O jogador compara custos, risco e liquidez, registra aportes de exemplo e libera equipamentos ao concluir missões. O histórico pode ser exportado em CSV.',
-    },
-    en: {
-      summary: 'Learn about investing through quests and character progression.',
-      detail: 'I paired investing guides with RPG progression. Players compare costs, risk and liquidity, log sample contributions and unlock equipment by completing quests. They can export their history as a CSV file.',
-    },
-  },
-  {
-    slug: 'signalsos', title: 'SignalSOS', repo: 'SignalSOS',
-    types: ['mobile'], tech: ['Android', 'Java', 'GPS'],
-    mobile: 'signalsos.png', color: '#704127',
-    pt: {
-      summary: 'Sinalização manual com lanterna, tela e áudio no Android.',
-      detail: 'Reuni em uma tela o controle dos sinais e a consulta de coordenadas do GPS. Os atalhos de telefone abrem o discador e deixam a chamada a cargo do usuário. O aplicativo não aciona serviços de emergência.',
-    },
-    en: {
-      summary: 'Manual SOS signals using the Android flashlight, display and audio.',
-      detail: 'I brought signal controls and GPS coordinates together in one place. Phone shortcuts open the dialer and leave the call to the user. The app does not contact emergency services.',
-    },
-  },
-  {
-    slug: 'centavento', title: 'Centavento', photo: 'centavento',
-    types: ['mobile', 'desktop'], tech: [], color: '#57412f',
-    pt: {
-      summary: 'Finanças pessoais para celular e computador.',
-      detail: 'Estou desenvolvendo o Centavento para organizar as finanças do dia a dia no celular e no computador. Por enquanto, o projeto é privado e ainda não tem versão pública para download.',
-      alt: 'Caderno de orçamento, celular e recibos em uma mesa',
-    },
-    en: {
-      summary: 'Personal finance for phones and computers.',
-      detail: 'I’m building Centavento to organize day-to-day finances on phones and computers. The project is still private and there is no public download yet.',
-      alt: 'A budget notebook, phone and receipts on a table',
-    },
-  },
+};
+
+export const techOrbit = [
+  { label: 'TypeScript', tone: 'blue' },
+  { label: 'JavaScript', tone: 'yellow' },
+  { label: 'React', tone: 'cyan' },
+  { label: 'React Native', tone: 'blue' },
+  { label: 'Node.js', tone: 'green' },
+  { label: 'Python', tone: 'cyan' },
+  { label: 'Java', tone: 'red' },
+  { label: 'MySQL', tone: 'blue' },
 ];
 
-export const archive = [
-  ['ETL · Python', 'etl-ia-generativa-python'],
-  ['skylineOLED', 'skylineOLED-pegasus-frontend'],
-  ['WinDeckOS', 'WinDeckOS-script'],
-  ['Cofrinho · Java', 'cofrinho-multimoedas-java'],
-];
+const portfolioData = {
+  pt: {
+    techGroups: [
+      {
+        title: 'Engenharia Front-End',
+        level: 'Trilha intermediária em evolução | 58%',
+        summary:
+          'Interfaces responsivas, componentes reutilizáveis, acabamento visual e padrões modernos com React, mantendo espaço para evolução técnica consistente.',
+        items: [
+          { name: 'JavaScript', value: 64 },
+          { name: 'TypeScript', value: 54 },
+          { name: 'HTML', value: 68 },
+          { name: 'CSS', value: 64 },
+          { name: 'React', value: 58 },
+          { name: 'Tailwind CSS', value: 54 },
+        ],
+      },
+      {
+        title: 'Back-End & Dados',
+        level: 'Trilha intermediária em evolução | 52%',
+        summary:
+          'APIs, scripts, fluxos de dados, fundamentos em Java, automações com Python e armazenamento relacional para funcionalidades reais.',
+        items: [
+          { name: 'Node.js', value: 50 },
+          { name: 'Python', value: 58 },
+          { name: 'Java', value: 52 },
+          { name: 'MySQL', value: 46 },
+          { name: 'REST APIs', value: 48 },
+        ],
+      },
+      {
+        title: 'Entrega Mobile',
+        level: 'Trilha intermediária em evolução | 50%',
+        summary:
+          'Aplicativos multiplataforma com Expo, React Native, fluxos de dispositivo, rotinas de QA e sistemas de interface para uso prático.',
+        items: [
+          { name: 'React Native', value: 50 },
+          { name: 'Expo', value: 48 },
+          { name: 'NativeWind', value: 42 },
+          { name: 'react-native-svg', value: 44 },
+          { name: 'Mobile QA', value: 46 },
+        ],
+      },
+    ],
+    techCategories: [
+      {
+        title: 'Linguagens',
+        items: ['JavaScript', 'TypeScript', 'Python', 'Java'],
+      },
+      {
+        title: 'Front-End',
+        items: ['HTML5', 'CSS3', 'React', 'Vite', 'Tailwind CSS'],
+      },
+      {
+        title: 'Mobile',
+        items: ['React Native', 'Expo', 'NativeWind', 'react-native-svg'],
+      },
+      {
+        title: 'Back-End & APIs',
+        items: ['Node.js', 'REST APIs', 'npm'],
+      },
+      {
+        title: 'Dados',
+        items: ['MySQL', 'SQLite', 'Python'],
+      },
+      {
+        title: 'Entrega & Design',
+        items: ['VS Code', 'Figma', 'Git', 'GitHub', 'Vercel'],
+      },
+    ],
+    projects: [
+      {
+        ...sharedProjects.treasurylegends,
+        category: 'Aplicativos Mobile',
+        short:
+          'RPG financeiro dark fantasy em que comprovantes de investimento validados viram XP, poder, missões, conquistas e itens colecionáveis.',
+        problem:
+          'Hábitos de finanças pessoais são difíceis de manter quando o progresso parece invisível e desconectado da motivação diária.',
+        goal:
+          'Transformar disciplina de investimento em um ciclo mobile de RPG com evolução de personagem, validação de comprovantes, recompensas, análise e base para publicação em loja.',
+        features: [
+          {
+            title: 'Fluxo de comprovante para progressão',
+            text: 'Entradas por documento, imagem e câmera alimentam uma experiência de forja que transforma comprovantes validados em progresso no app.',
+          },
+          {
+            title: 'Economia de RPG e inventário',
+            text: 'Criação de personagem, equipamentos, raridades, missões, conquistas, recompensas e sistemas de poder do jogador.',
+          },
+          {
+            title: 'Base de publicação mobile',
+            text: 'Expo SDK 54, documentação para Play Store, notificações, fluxos nativos de arquivos, hooks de OCR, base de IAP e scripts de QA.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.fintrack,
+        category: 'Produtos Full-Stack',
+        short:
+          'Aplicativo de finanças pessoais com receitas, despesas, metas, categorias, dashboards e sincronização entre web e mobile.',
+        problem:
+          'O controle financeiro fica confuso quando transações, metas e análises por categoria estão espalhadas em ferramentas desconectadas.',
+        goal:
+          'Criar um produto financeiro objetivo que organiza decisões do dia a dia com dashboards limpos e fluxos reutilizáveis em TypeScript.',
+        features: [
+          {
+            title: 'Dashboard financeiro',
+            text: 'Receitas, despesas, metas e categorias são organizadas em uma experiência fácil de analisar rapidamente.',
+          },
+          {
+            title: 'Estrutura tipada no front-end',
+            text: 'TypeScript mantém estado de domínio, modelos de UI e lógica de dashboard mais fáceis de evoluir.',
+          },
+          {
+            title: 'Direção web e mobile',
+            text: 'O projeto foi estruturado para uso de finanças pessoais em diferentes dispositivos.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.fitplanner,
+        category: 'Produtos Full-Stack',
+        short:
+          'Plataforma de planejamento de treinos com app Android, dashboard web, histórico de exercícios, evolução corporal, gráficos e API REST.',
+        problem:
+          'Dados de treino costumam ficar espalhados entre anotações, aplicativos e memória, dificultando acompanhar e manter a evolução.',
+        goal:
+          'Criar um produto fitness mobile-first com dashboard web, CRUD de treinos, histórico de exercícios, métricas corporais e visualização clara de progresso.',
+        features: [
+          {
+            title: 'Sistema de planejamento de treinos',
+            text: 'Usuários podem criar treinos com exercícios, séries, repetições, descanso, carga-alvo e tipo de treino.',
+          },
+          {
+            title: 'Progresso e métricas corporais',
+            text: 'O dashboard acompanha treinos semanais, sequência, peso, esforço, evolução corporal e gráficos.',
+          },
+          {
+            title: 'Base full-stack de produto',
+            text: 'App mobile com Expo, dashboard web em Next.js, API Express, autenticação JWT, validação com Zod, Prisma, MySQL e SQLite local.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.etl,
+        category: 'Dados & Automação',
+        short:
+          'Projeto ETL em Python com extração, transformação, carga, testes automatizados, CI e personalização de mensagens com IA generativa.',
+        problem:
+          'Dados brutos de clientes precisam de validação, transformação e saída útil antes de apoiar comunicações personalizadas.',
+        goal:
+          'Demonstrar um fluxo confiável de engenharia de dados com testes, CI e uma camada de personalização assistida por IA.',
+        features: [
+          {
+            title: 'Fluxo ETL estruturado',
+            text: 'Os dados passam por etapas de extração, transformação e carga com separação clara de responsabilidades.',
+          },
+          {
+            title: 'Camada de personalização com IA',
+            text: 'Registros processados podem alimentar mensagens geradas com mais contexto.',
+          },
+          {
+            title: 'Base profissional de QA',
+            text: 'Testes automatizados e GitHub Actions fortalecem o projeto como amostra de engenharia para portfólio.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.skyline,
+        category: 'Interfaces',
+        short:
+          'Tema OLED de alto contraste para Pegasus Frontend, com navegação limpa, pretos profundos e experiência de mídia com sensação de console.',
+        problem:
+          'Frontends de jogos podem ficar visualmente carregados em telas portáteis e OLED quando layout, contraste e navegação não são bem ajustados.',
+        goal:
+          'Criar um tema refinado, legível e amigável para controle, com aparência nativa para dispositivos OLED e bibliotecas de mídia.',
+        features: [
+          {
+            title: 'Sistema visual pensado para OLED',
+            text: 'Pretos profundos, contraste forte e movimento contido mantêm a interface imersiva sem desperdiçar espaço visual.',
+          },
+          {
+            title: 'Navegação amigável para controle',
+            text: 'A navegação prioriza leitura rápida e movimento previsível pelas coleções de jogos.',
+          },
+          {
+            title: 'Implementação de interface em QML',
+            text: 'O tema usa QML com suporte a JavaScript para construir uma experiência customizada de frontend.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.windeckos,
+        category: 'Sistemas',
+        short:
+          'Script de workflow para Windows focado em inicialização parecida com console, navegação por controle e compatibilidade com anti-cheat.',
+        problem:
+          'Setups de PC portátil geralmente precisam de uma inicialização mais fluida em estilo console sem perder compatibilidade com jogos de Windows.',
+        goal:
+          'Automatizar uma experiência Windows focada em jogos que inicia de forma limpa em um fluxo pensado para controle.',
+        features: [
+          {
+            title: 'Inicialização em estilo console',
+            text: 'O script busca simplificar o início de sessões de jogo em portáteis e setups conectados à TV.',
+          },
+          {
+            title: 'Compatibilidade em primeiro lugar',
+            text: 'Mantém a base Windows para preservar amplo suporte a jogos e anti-cheat.',
+          },
+          {
+            title: 'Automação enxuta',
+            text: 'Batch scripting mantém a configuração direta, auditável e fácil de adaptar.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.cofrinho,
+        category: 'Sistemas',
+        short:
+          'Aplicação Java de console que simula um cofrinho multimoedas com fluxos de adicionar, remover, listar e converter para BRL.',
+        problem:
+          'Conceitos de programação orientada a objetos ficam mais claros quando aplicados a um modelo pequeno, mas completo.',
+        goal:
+          'Praticar fundamentos de Java por meio de uma carteira de moedas com herança, coleções, menu e lógica de conversão.',
+        features: [
+          {
+            title: 'Modelo orientado a objetos',
+            text: 'Tipos de moeda e ações da carteira são estruturados com fundamentos de POO em Java.',
+          },
+          {
+            title: 'Fluxo de menu no console',
+            text: 'Usuários podem adicionar, remover, listar e totalizar moedas por uma interface simples de terminal.',
+          },
+          {
+            title: 'Lógica de conversão para BRL',
+            text: 'O app calcula totais em real brasileiro preservando cada entrada de moeda.',
+          },
+        ],
+      },
+    ],
+  },
+  en: {
+    techGroups: [
+      {
+        title: 'Front-End Engineering',
+        level: 'Intermediate growth track | 58%',
+        summary:
+          'Responsive interfaces, reusable components, visual polish, and modern React patterns with room for steady technical growth.',
+        items: [
+          { name: 'JavaScript', value: 64 },
+          { name: 'TypeScript', value: 54 },
+          { name: 'HTML', value: 68 },
+          { name: 'CSS', value: 64 },
+          { name: 'React', value: 58 },
+          { name: 'Tailwind CSS', value: 54 },
+        ],
+      },
+      {
+        title: 'Back-End & Data',
+        level: 'Intermediate growth track | 52%',
+        summary:
+          'APIs, scripts, data flows, Java fundamentals, Python automation, and relational storage for real product features.',
+        items: [
+          { name: 'Node.js', value: 50 },
+          { name: 'Python', value: 58 },
+          { name: 'Java', value: 52 },
+          { name: 'MySQL', value: 46 },
+          { name: 'REST APIs', value: 48 },
+        ],
+      },
+      {
+        title: 'Mobile Delivery',
+        level: 'Intermediate growth track | 50%',
+        summary:
+          'Cross-platform apps with Expo, React Native, device flows, QA routines, and interface systems for practical use.',
+        items: [
+          { name: 'React Native', value: 50 },
+          { name: 'Expo', value: 48 },
+          { name: 'NativeWind', value: 42 },
+          { name: 'react-native-svg', value: 44 },
+          { name: 'Mobile QA', value: 46 },
+        ],
+      },
+    ],
+    techCategories: [
+      {
+        title: 'Languages',
+        items: ['JavaScript', 'TypeScript', 'Python', 'Java'],
+      },
+      {
+        title: 'Front-End',
+        items: ['HTML5', 'CSS3', 'React', 'Vite', 'Tailwind CSS'],
+      },
+      {
+        title: 'Mobile',
+        items: ['React Native', 'Expo', 'NativeWind', 'react-native-svg'],
+      },
+      {
+        title: 'Back-End & APIs',
+        items: ['Node.js', 'REST APIs', 'npm'],
+      },
+      {
+        title: 'Data',
+        items: ['MySQL', 'SQLite', 'Python'],
+      },
+      {
+        title: 'Delivery & Design',
+        items: ['VS Code', 'Figma', 'Git', 'GitHub', 'Vercel'],
+      },
+    ],
+    projects: [
+      {
+        ...sharedProjects.treasurylegends,
+        category: 'Mobile Apps',
+        short:
+          'A dark-fantasy financial RPG where validated investment receipts become XP, power, missions, achievements, and collectible items.',
+        problem:
+          'Personal finance habits are hard to maintain when progress feels invisible and disconnected from daily motivation.',
+        goal:
+          'Turn investment discipline into a mobile RPG loop with character progression, receipt validation, rewards, analytics, and a publishing-ready foundation.',
+        features: [
+          {
+            title: 'Receipt-to-progression flow',
+            text: 'Document, image, and camera inputs feed a Forge experience that turns validated receipts into in-app progress.',
+          },
+          {
+            title: 'RPG economy and inventory',
+            text: 'Character creation, equipment, rarity tiers, missions, achievements, rewards, and player power systems.',
+          },
+          {
+            title: 'Mobile publishing foundation',
+            text: 'Expo SDK 54, Play Store support docs, notifications, native file flows, OCR hooks, IAP base, and QA scripts.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.fintrack,
+        category: 'Full-Stack Products',
+        short:
+          'Personal finance app with income, expenses, goals, categories, dashboards, and mobile/web synchronization.',
+        problem:
+          'Budget tracking gets messy when transactions, goals, and category insights are spread across disconnected tools.',
+        goal:
+          'Create a focused finance product that organizes daily money decisions through clean dashboards and reusable TypeScript flows.',
+        features: [
+          {
+            title: 'Finance dashboard',
+            text: 'Income, expenses, goals, and categories are organized into a scanning-friendly product experience.',
+          },
+          {
+            title: 'Typed front-end structure',
+            text: 'TypeScript keeps domain state, UI models, and dashboard logic easier to evolve.',
+          },
+          {
+            title: 'Web and mobile direction',
+            text: 'The project is structured for personal finance usage across different device contexts.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.fitplanner,
+        category: 'Full-Stack Products',
+        short:
+          'Workout planning platform with Android app, web dashboard, exercise history, body progress, charts, and REST API.',
+        problem:
+          'Training data is usually scattered between notes, gym apps, and memory, making progression hard to see and maintain.',
+        goal:
+          'Create a mobile-first fitness product with a web dashboard, workout CRUD, exercise history, body metrics, and clear progress visualization.',
+        features: [
+          {
+            title: 'Workout planning system',
+            text: 'Users can create workouts with exercises, sets, reps, rest time, target load, and training type.',
+          },
+          {
+            title: 'Progress and body metrics',
+            text: 'The dashboard tracks weekly workouts, streaks, weight, effort, body progress, and chart-based evolution.',
+          },
+          {
+            title: 'Full-stack product base',
+            text: 'Expo mobile app, Next.js web dashboard, Express API, JWT authentication, Zod validation, Prisma, MySQL, and local SQLite.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.etl,
+        category: 'Data & Automation',
+        short:
+          'Python ETL project with extraction, transformation, loading, automated tests, CI, and generative AI message personalization.',
+        problem:
+          'Raw customer data needs validation, transformation, and useful output before it can support personalized communication.',
+        goal:
+          'Demonstrate a reliable data engineering workflow with tests, CI, and an AI-assisted personalization layer.',
+        features: [
+          {
+            title: 'Structured ETL flow',
+            text: 'Data moves through extraction, transformation, and loading steps with clear separation of responsibilities.',
+          },
+          {
+            title: 'AI personalization layer',
+            text: 'Processed records can feed generated messages for more contextual communication.',
+          },
+          {
+            title: 'Professional QA baseline',
+            text: 'Automated tests and GitHub Actions make the project stronger as a portfolio engineering sample.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.skyline,
+        category: 'Interfaces',
+        short:
+          'High-contrast OLED theme for Pegasus Frontend with clean navigation, deep blacks, and a console-like media experience.',
+        problem:
+          'Gaming frontends can feel noisy on handheld and OLED screens when layout, contrast, and browsing rhythm are not tuned.',
+        goal:
+          'Design a refined, readable, controller-friendly theme that feels native to OLED devices and media libraries.',
+        features: [
+          {
+            title: 'OLED-first visual system',
+            text: 'Deep blacks, strong contrast, and restrained motion keep the interface immersive without wasting visual space.',
+          },
+          {
+            title: 'Controller-friendly browsing',
+            text: 'Navigation is structured around fast scanning and predictable movement through game collections.',
+          },
+          {
+            title: 'QML interface implementation',
+            text: 'The theme uses QML with JavaScript support to shape a custom frontend experience.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.windeckos,
+        category: 'Systems',
+        short:
+          'Windows console workflow script focused on SteamOS-like boot behavior, controller-first navigation, and anti-cheat compatibility.',
+        problem:
+          'PC handheld setups often need a smoother console-style startup flow without losing Windows game compatibility.',
+        goal:
+          'Automate a gaming-focused Windows experience that boots cleanly into a controller-first workflow.',
+        features: [
+          {
+            title: 'Console-style startup',
+            text: 'The script targets a simplified boot path for handheld and TV-like gaming sessions.',
+          },
+          {
+            title: 'Compatibility-first approach',
+            text: 'Keeps the Windows base to preserve broad game and anti-cheat support.',
+          },
+          {
+            title: 'Lean automation',
+            text: 'Batch scripting keeps the setup direct, inspectable, and easy to adapt.',
+          },
+        ],
+      },
+      {
+        ...sharedProjects.cofrinho,
+        category: 'Systems',
+        title: 'Multi-Currency Savings Bank',
+        short:
+          'Java console application that simulates a multi-currency savings bank with add, remove, list, and BRL conversion flows.',
+        problem:
+          'Object-oriented programming concepts become clearer when they are tied to a small but complete domain model.',
+        goal:
+          'Practice Java fundamentals through a currency wallet with inheritance, collections, menu flow, and conversion logic.',
+        features: [
+          {
+            title: 'Object-oriented model',
+            text: 'Currency types and wallet actions are structured around Java OOP fundamentals.',
+          },
+          {
+            title: 'Console menu workflow',
+            text: 'Users can add, remove, list, and total currencies through a simple terminal interface.',
+          },
+          {
+            title: 'BRL conversion logic',
+            text: 'The app calculates totals in Brazilian Real while preserving each currency entry.',
+          },
+        ],
+      },
+    ],
+  },
+};
 
-export const technologies = [
-  ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
-  ['Flutter', 'Dart', 'Kotlin', 'React Native', 'Expo'],
-  ['Python', 'Node.js', 'Java', 'SQLite', 'MySQL'],
-  ['Linux', 'Docker', 'Raspberry Pi', 'Nginx', 'GitHub Actions'],
-];
+
+const additionalTypes = {
+  treasurylegends: 'mobile',
+  'etl-ia-generativa-python': 'data',
+  'skyline-oled-pegasus': 'desktop',
+  'windeckos-script': 'desktop',
+  'cofrinho-multimoedas-java': 'desktop',
+};
+
+export function getPortfolioData(language = 'pt') {
+  const local = portfolioData[language];
+  const profile = copy[language];
+  const projectCategories = {
+    ...profile.filters,
+    data: language === 'pt' ? 'Dados' : 'Data',
+    desktop: 'Desktop',
+  };
+  const projects = catalog.map(entry => {
+    const study = local.projects.find(project => project.slug === entry.slug);
+    return {
+      ...entry,
+      ...study,
+      category: projectCategories[entry.types[0]],
+      short: entry[language].summary,
+      detail: entry[language].detail,
+      photoAlt: entry[language].alt,
+      badge: !entry.repo ? profile.private : null,
+      repo: entry.repo ? personal.github + '/' + entry.repo : null,
+    };
+  });
+  for (const project of local.projects) {
+    if (projects.some(entry => entry.slug === project.slug)) continue;
+    projects.push({ ...project, types: [additionalTypes[project.slug]] });
+  }
+  return {
+    ...local, projects, projectCategories,
+    personal: { ...personal, ...profile },
+    timeline: profile.education.map(([range, title, company]) => ({ range, title, company })),
+  };
+}
