@@ -1,25 +1,44 @@
-# Jonatha Figueiredo
+<a href="https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=pt">
+  <img src="docs/capa.png" width="100%" alt="Jonatha Figueiredo · Desenvolvedor full-stack · Abrir portfólio">
+</a>
 
-[Portfólio em português](https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=pt) · [Portfolio in English](https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=en) · [GitHub](https://github.com/odevfigueiredo) · [LinkedIn](https://www.linkedin.com/in/jonathafigueiredo/)
+<p align="center">
+  <a href="https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=pt"><strong>Portfólio</strong></a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="https://www.linkedin.com/in/jonathafigueiredo/">LinkedIn</a> ·
+  <a href="mailto:odevfigueiredo@gmail.com">E-mail</a>
+</p>
 
-Desenvolvo aplicações web e mobile, automatizo tarefas e crio serviços para redes locais. Neste portfólio, apresento projetos com capturas das interfaces, detalhes de implementação e links para o código público.
+Sou desenvolvedor full-stack no Rio de Janeiro. Crio apps e serviços que funcionam mesmo sem internet, tanto no celular quanto na rede de casa.
 
-![Prévia do portfólio de Jonatha Figueiredo](public/social.png)
+## Projetos em destaque
 
-## Desenvolvimento
+[**Survival Server**](https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=pt#survivalserver) · Mapas, arquivos e enciclopédias na rede de casa.<br>
+[**WikiAI Offline**](https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=pt#wikiai) · Busca com IA no Android e acesso às fontes offline.<br>
+[**FinTrack**](https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=pt#fintrack) · Receitas, despesas e metas no computador e no celular.
 
-O site usa React, Vite, Tailwind CSS, Framer Motion e fontes locais. O planeta em Three.js tem uma esfera texturizada, um anel luminoso e 14 ícones em órbita. A profundidade da esfera oculta os ícones quando passam atrás dela. Sem WebGL 2, a página mantém a órbita em CSS. A preferência do sistema por movimento reduzido pausa a órbita.
+[Ver os oito projetos ↗](https://odevfigueiredo.github.io/figueiredo-portfolio/?lang=pt#projects)
 
-Para trabalhar no projeto com Node.js 24 e npm, execute os comandos a seguir.
+## Sobre o site
+
+Usei React, Vite, Tailwind CSS e Framer Motion na interface. Na [cena em Three.js](src/planet.js), os 14 ícones que orbitam o planeta representam tecnologias que usei nos projetos.
+
+<details>
+<summary><strong>Executar localmente</strong></summary>
+
+Use Node.js 24 e npm na raiz do repositório.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-A versão de produção fica em `dist/` após `npm run build`. Para conferir essa versão, use `npm run preview`.
+Para conferir a versão de produção, execute `npm run build` e depois `npm run preview`.
 
-## Testes
+</details>
+
+<details>
+<summary><strong>Testar e publicar</strong></summary>
 
 ```sh
 npm run build
@@ -27,20 +46,24 @@ npx playwright install chromium firefox webkit
 npm test
 ```
 
-O Playwright abre o build local na porta 4391 com o prefixo do GitHub Pages. Feche outra prévia do Vite antes de executar os testes ou defina `TEST_URL` com a URL completa de uma prévia já aberta, incluindo a barra final. Para executar apenas no Chromium, use `npm test -- --project=chromium`.
+A [suíte Playwright](tests/site.spec.js) verifica sete larguras de tela, órbita, idiomas, filtros, navegação por teclado e acessibilidade com axe-core. O teste do formulário simula o envio.
 
-Os testes cobrem sete larguras de tela, a cena em WebGL, o modo sem WebGL, a preferência por movimento reduzido, a troca de idioma, o teclado, o histórico, os filtros e os oito projetos com capturas reais. A suíte também verifica a acessibilidade com axe-core e intercepta o envio do formulário para que os testes não enviem e-mails.
+O Playwright inicia a prévia na porta 4391. Se outra prévia do Vite estiver aberta, feche-a ou defina `TEST_URL` com o endereço completo, incluindo a barra final. Para testar só no Chromium, use `npm test -- --project=chromium`.
 
-## Conteúdo e publicação
+A cada atualização de `main`, o [GitHub Actions](.github/workflows/deploy.yml) compila o site, roda os testes no Chromium e publica `dist/` no GitHub Pages se a suíte passar.
 
-- A apresentação e a formação estão em `src/data/copy.js`. O catálogo, as capturas e os links ficam em `src/data/catalog.js`. Os estudos de caso originais, a stack e a lista de tecnologias em órbita estão em `src/data/portfolio.js`.
-- A cena é carregada sob demanda a partir de `src/planet.js`. Ela pausa quando sai da tela ou quando a aba fica oculta.
-- Use `?lang=pt` ou `?lang=en` para compartilhar uma versão específica. O endereço `?lang=en#wikiai` abre diretamente o projeto WikiAI Offline.
-- As telas originais ficam em `public/project-screenshots/`. As molduras de computador e celular são feitas em CSS. Os textos das capturas pertencem aos aplicativos originais.
-- O retrato é uma interpretação da foto pública do perfil. As cenas de contexto em `public/images/` foram criadas com ImageGen. A marca vetorial está em `public/odevfigueiredo.svg`.
-- O formulário envia nome, e-mail e mensagem ao FormSubmit. A entrega depende da ativação do destinatário no serviço. Há também um link direto para e-mail e um botão para copiar o endereço.
-- A publicação usa GitHub Pages com GitHub Actions. Cada atualização da branch `main` gera o site, executa a suíte do Chromium e publica o conteúdo de `dist/` após os testes.
+</details>
 
-## Contato
+<details>
+<summary><strong>Editar conteúdo e imagens</strong></summary>
 
-[odevfigueiredo@gmail.com](mailto:odevfigueiredo@gmail.com)
+- [Perfil e formação](src/data/copy.js) e [textos da interface](src/App.jsx) em português e inglês.
+- [Catálogo e contato](src/data/catalog.js), [estudos de caso e tecnologias](src/data/portfolio.js).
+- [Capturas reais](public/project-screenshots/) em [molduras de CSS](src/projects.css). As telas mantêm o idioma de cada aplicativo.
+- [Logo vetorial](public/odevfigueiredo.svg) e [imagens de apoio](public/images/). O retrato foi estilizado a partir da foto do perfil e as cenas ilustrativas foram criadas com ImageGen.
+
+A órbita usa CSS quando o navegador não tem WebGL 2. A animação pausa fora da tela e respeita a preferência por movimento reduzido.
+
+O formulário encaminha nome, e-mail e mensagem ao FormSubmit. A entrega depende da ativação do endereço de destino.
+
+</details>
