@@ -44,8 +44,8 @@ for (const width of [320, 390, 720, 768, 912, 1366, 1920]) {
     await openSite(page);
     await images(page);
     await expect(page.locator('.brand')).toHaveAttribute('src', './odevfigueiredo.svg');
-    await expect(page.locator('.planet-orbit-icon')).toHaveCount(8);
-    await expect(page.locator('.project-card')).toHaveCount(14);
+    await expect(page.locator('.planet-orbit-icon')).toHaveCount(techOrbit.length);
+    await expect(page.locator('.project-card')).toHaveCount(8);
     await expect(page.locator('.mockup.both')).toHaveCount(5);
     await expect(page.locator('.mockup img')).toHaveCount(13);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
@@ -93,8 +93,10 @@ test('navegação móvel e teclado', async ({ page }) => {
 test('filtros, histórico e próxima ficha', async ({ page }) => {
   await openSite(page, '#projects');
   const filters = page.locator('.project-filter-button');
-  for (const [i, key] of ['all','web','mobile','infra','data','desktop','web'].entries()) {
-    const filter = filters.nth(i === 6 ? 1 : i);
+  const keys = ['all','web','mobile','infra'];
+  await expect(filters).toHaveCount(keys.length);
+  for (const key of [...keys, 'web']) {
+    const filter = filters.nth(keys.indexOf(key));
     await filter.click();
     await expect(filter).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('.project-card')).toHaveCount(projects.filter(p=>key==='all'||p.types.includes(key)).length);
@@ -112,7 +114,7 @@ test('filtros, histórico e próxima ficha', async ({ page }) => {
   await expect(page.locator('#projects h2')).toBeInViewport();
 });
 
-test('14 estudos em tela estreita, capturas originais e repositórios', async ({ page }) => {
+test('8 estudos em tela estreita, capturas originais e repositórios', async ({ page }) => {
   test.setTimeout(90000);
   await page.setViewportSize({width: 320, height: 740});
   for (const project of getPortfolioData('en').projects) {
@@ -145,6 +147,8 @@ test('validação, copiar e-mail e envio interceptado antes de sair do navegador
     });
   });
   await openSite(page, '?lang=pt#contact');
+  expect(personal.email).toBe('odevfigueiredo@gmail.com');
+  await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute('href','mailto:' + personal.email);
   await page.getByRole('button', {name:'Copiar e-mail'}).click();
   await expect(page.getByRole('status')).toHaveText('E-mail copiado');
   expect(await page.evaluate(() => window.copied)).toBe(personal.email);
@@ -200,12 +204,80 @@ test('planeta sem WebGL e preferência de reduzir movimento', async ({page}) => 
   await expect(page.locator('.planet-fallback')).toHaveCSS('opacity','1');
   await expect(page.locator('.planet-orbit-node').first()).toHaveCSS('animation-play-state','paused');
   const coords = await page.locator('.planet-orbit-node').evaluateAll(nodes => nodes.map(n=>getComputedStyle(n).transform));
-  expect(new Set(coords).size).toBe(8);
+  expect(new Set(coords).size).toBe(techOrbit.length);
+  await page.addStyleTag({content: '.planet-orbit-icon, .planet-fallback span {pointer-events: auto}'});
+  // Inspect the stacking order at the center of a far and a near badge.
+  const topElement = index => page.locator('.planet-orbit-icon').nth(index).evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return hit?.closest('.planet-orbit-icon') ? 'badge' : hit?.closest('.planet-fallback') ? 'planet' : 'outside';
+  });
+  await expect.poll(() => topElement(3)).toBe('planet');
+  await expect.poll(() => topElement(10)).toBe('badge');
   await page.emulateMedia({reducedMotion:'no-preference'});
   await expect(page.locator('.planet-orbit-node').first()).toHaveCSS('animation-play-state','running');
 });
 
-test('3D, oito órbitas em movimento, ponteiro e pausa', async ({page, browserName}) => {
+test('ícones correspondem às tecnologias dos projetos publicados', () => {
+  const technologies = new Set(projects.flatMap(p => p.tech));
+  expect(techOrbit).toHaveLength(14);
+  for (const item of techOrbit) expect(technologies.has(item.label),item.label).toBe(true);
+  expect(projects.every(p => p.repo.startsWith(personal.github + '/') && (p.desktop || p.mobile))).toBe(true);
+});
+
+// Read the actual rendered pixels only in tests. The production renderer
+// can discard its drawing buffer as soon as a frame has been presented.
+function keepFrames() {
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function(kind, opts) {
+    return getContext.call(this, kind, kind === 'webgl2' ? {...opts,preserveDrawingBuffer:true} : opts);
+  };
+}
+
+function inspectOrbit(canvas) {
+  const gl = canvas.getContext('webgl2');
+  const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+  const data = new Uint8Array(w * h * 4);
+  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, data);
+  let colors = 0, moment = 0, behind = 0, front = 0;
+  for (let i = 0; i < w*h; i++) {
+    const r=data[i*4], g=data[i*4+1], b=data[i*4+2];
+    // The blue and green badges, the yellow Python logo and the white
+    // Next.js logo are distinct from the red surface inside the disk.
+    if (Math.max(g,b) < r + 30 && !(g > 185 && r > 180)) continue;
+    const x = (i % w) / w - .5, y = Math.floor(i / w) / h - .5;
+    colors++;
+    moment += i;
+    if (y > 0 && x*x + y*y < .19**2) behind++;
+    if (y < 0 && x*x + y*y < .21**2) front++;
+  }
+  return {colors, moment, behind, front};
+}
+
+test('o planeta oculta a parte traseira da órbita e deixa a frente visível', async ({page, browserName}) => {
+  await page.addInitScript(keepFrames);
+  await openSite(page);
+  if (browserName !== 'chromium' && !await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
+    // Check a full half-turn in the native CSS renderer on headless devices.
+    await expect(page.locator('[data-renderer=fallback]')).toBeVisible();
+    const node = page.locator('.planet-orbit-node').first();
+    for (const [phase, z] of [[0.25, '1'], [0.75, '4']]) {
+      await node.evaluate((el, phase) => el.style.setProperty('--phase', -phase), phase);
+      await expect(node).toHaveCSS('z-index', z);
+    }
+    return;
+  }
+  const canvas = page.locator('[data-renderer=webgl] canvas');
+  await expect(canvas).toBeVisible({timeout:15000});
+  await expect(page.locator('.planet-icon-orbit')).toBeHidden();
+  const sample = await canvas.evaluate(inspectOrbit);
+  expect(sample.colors).toBeGreaterThan(250);
+  expect(sample.behind).toBe(0);
+  expect(sample.front).toBeGreaterThan(25);
+});
+
+test('3D, ícones em movimento, ponteiro e pausa', async ({page, browserName}) => {
+  await page.addInitScript(keepFrames);
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await openSite(page);
   const stage = page.locator('.planet-stage');
@@ -220,7 +292,10 @@ test('3D, oito órbitas em movimento, ponteiro e pausa', async ({page, browserNa
   await expect(page.locator('.particle')).toHaveCount(34);
   await page.mouse.move(50,250);
   await expect(page.locator('html')).toHaveCSS('--mouse-x','50px');
-  const positions = () => nodes.evaluateAll(els => els.map(n=>getComputedStyle(n).transform));
+  const webgl = await stage.getAttribute('data-renderer') === 'webgl';
+  const positions = webgl
+    ? async () => [(await stage.locator('canvas').evaluate(inspectOrbit)).moment]
+    : () => nodes.evaluateAll(els => els.map(n=>getComputedStyle(n).transform));
   const start = await positions();
   await expect.poll(async () => (await positions()).every((pos,i)=>pos!==start[i])).toBe(true);
   await page.emulateMedia({reducedMotion: 'reduce'});

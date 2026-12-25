@@ -2,30 +2,10 @@ import { personal, projects as catalog } from './catalog.js';
 import { copy } from './copy.js';
 
 const sharedProjects = {
-  treasurylegends: {
-    slug: 'treasurylegends',
-    title: 'TreasuryLegends',
-    preview: 'game',
-    featured: true,
-    repo: null,
-    tech: ['Expo', 'React Native', 'React', 'react-native-svg', 'OCR', 'IAP'],
-    year: '2026',
-    code: `const forgeReceipt = async (asset) => {
-  const parsed = await receiptScanner.extractInvestmentData(asset);
-  const reward = progression.calculateReward(parsed.amount);
-
-  player.addExperience(reward.xp);
-  inventory.add(reward.item);
-  missions.advance('investment-proof');
-};`,
-  },
   fintrack: {
     slug: 'fintrack',
     title: 'FinTrack',
-    preview: 'finance',
-    repo: 'https://github.com/odevfigueiredo/fintrack',
     tech: ['TypeScript', 'Next.js', 'React Native', 'Expo', 'Node.js', 'Prisma', 'MySQL'],
-    year: '2026',
     code: `type Transaction = {
   amount: number;
   category: string;
@@ -39,10 +19,7 @@ const balance = transactions.reduce((total, item) => {
   fitplanner: {
     slug: 'fitplanner',
     title: 'FitPlanner',
-    preview: 'fitness',
-    repo: 'https://github.com/odevfigueiredo/fitplanner',
     tech: ['TypeScript', 'Next.js', 'React Native', 'Expo', 'Node.js', 'Express', 'Prisma', 'MySQL'],
-    year: '2026',
     code: `const workoutSession = await api.sessions.create({
   workoutId,
   exercises: completedSets.map((set) => ({
@@ -53,71 +30,23 @@ const balance = transactions.reduce((total, item) => {
   })),
 });`,
   },
-  etl: {
-    slug: 'etl-ia-generativa-python',
-    title: 'Generative AI ETL Pipeline',
-    preview: 'code',
-    repo: 'https://github.com/odevfigueiredo/etl-ia-generativa-python',
-    tech: ['Python', 'ETL', 'GitHub Actions', 'CI'],
-    year: '2026',
-    code: `def transform_customer(row):
-    return {
-        "name": row["name"].strip().title(),
-        "segment": classify_segment(row["score"]),
-        "message": generate_message(row),
-    }`,
-  },
-  skyline: {
-    slug: 'skyline-oled-pegasus',
-    title: 'skylineOLED Pegasus Frontend',
-    preview: 'portfolio',
-    repo: 'https://github.com/odevfigueiredo/skylineOLED-pegasus-frontend',
-    tech: ['QML', 'JavaScript', 'Pegasus Frontend', 'UI Design'],
-    year: '2026',
-    code: `FocusScope {
-  id: gameShelf
-  Keys.onRightPressed: collectionView.incrementCurrentIndex()
-  Keys.onLeftPressed: collectionView.decrementCurrentIndex()
-}`,
-  },
-  windeckos: {
-    slug: 'windeckos-script',
-    title: 'WinDeckOS Script',
-    preview: 'terminal',
-    repo: 'https://github.com/odevfigueiredo/WinDeckOS-script',
-    tech: ['Batch', 'Windows', 'Steam', 'Controller UX'],
-    year: '2026',
-    code: `@echo off
-set STEAM_BIG_PICTURE=1
-start "" "steam://open/bigpicture"
-timeout /t 3 > nul
-echo Controller-first session ready`,
-  },
-  cofrinho: {
-    slug: 'cofrinho-multimoedas-java',
-    title: 'Cofrinho Multimoedas',
-    preview: 'dashboard',
-    repo: 'https://github.com/odevfigueiredo/cofrinho-multimoedas-java',
-    tech: ['Java', 'OOP', 'Console App'],
-    year: '2025',
-    code: `public abstract class Currency {
-  protected double value;
-
-  public abstract double convertToBrl();
-  public abstract String getName();
-}`,
-  },
 };
 
 export const techOrbit = [
-  { label: 'TypeScript', tone: 'blue' },
-  { label: 'JavaScript', tone: 'yellow' },
-  { label: 'React', tone: 'cyan' },
-  { label: 'React Native', tone: 'blue' },
-  { label: 'Node.js', tone: 'green' },
-  { label: 'Python', tone: 'cyan' },
-  { label: 'Java', tone: 'red' },
-  { label: 'MySQL', tone: 'blue' },
+  { label: 'TypeScript', color: '#51b4ff' },
+  { label: 'Android', color: '#6cee95' },
+  { label: 'React', color: '#61dafb' },
+  { label: 'Python', color: '#ffdc57' },
+  { label: 'Next.js', color: '#ffffff' },
+  { label: 'Kotlin', color: '#c491ff' },
+  { label: 'MySQL', color: '#7dcfff' },
+  { label: 'JavaScript', color: '#ffe139' },
+  { label: 'React Native', color: '#61dafb' },
+  { label: 'Java', color: '#ff8266' },
+  { label: 'CSS3', color: '#789eff' },
+  { label: 'Node.js', color: '#77ec88' },
+  { label: 'HTML5', color: '#ff663c' },
+  { label: 'SQLite', color: '#76d9ff' },
 ];
 
 const portfolioData = {
@@ -167,15 +96,15 @@ const portfolioData = {
     techCategories: [
       {
         title: 'Linguagens',
-        items: ['JavaScript', 'TypeScript', 'Python', 'Java'],
+        items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'Kotlin'],
       },
       {
         title: 'Front-End',
-        items: ['HTML5', 'CSS3', 'React', 'Vite', 'Tailwind CSS'],
+        items: ['HTML5', 'CSS3', 'React', 'Next.js', 'Vite', 'Tailwind CSS'],
       },
       {
         title: 'Mobile',
-        items: ['React Native', 'Expo', 'NativeWind', 'react-native-svg'],
+        items: ['React Native', 'Expo', 'Android', 'NativeWind', 'react-native-svg'],
       },
       {
         title: 'Back-End & APIs',
@@ -183,38 +112,14 @@ const portfolioData = {
       },
       {
         title: 'Dados',
-        items: ['MySQL', 'SQLite', 'Python'],
+        items: ['MySQL', 'SQLite', 'Prisma', 'Python'],
       },
       {
         title: 'Entrega & Design',
-        items: ['VS Code', 'Figma', 'Git', 'GitHub', 'Vercel'],
+        items: ['VS Code', 'Figma', 'Git', 'GitHub', 'Vercel', 'Linux'],
       },
     ],
     projects: [
-      {
-        ...sharedProjects.treasurylegends,
-        category: 'Aplicativos Mobile',
-        short:
-          'RPG financeiro dark fantasy em que comprovantes de investimento validados viram XP, poder, missões, conquistas e itens colecionáveis.',
-        problem:
-          'Hábitos de finanças pessoais são difíceis de manter quando o progresso parece invisível e desconectado da motivação diária.',
-        goal:
-          'Transformar disciplina de investimento em um ciclo mobile de RPG com evolução de personagem, validação de comprovantes, recompensas, análise e base para publicação em loja.',
-        features: [
-          {
-            title: 'Fluxo de comprovante para progressão',
-            text: 'Entradas por documento, imagem e câmera alimentam uma experiência de forja que transforma comprovantes validados em progresso no app.',
-          },
-          {
-            title: 'Economia de RPG e inventário',
-            text: 'Criação de personagem, equipamentos, raridades, missões, conquistas, recompensas e sistemas de poder do jogador.',
-          },
-          {
-            title: 'Base de publicação mobile',
-            text: 'Expo SDK 54, documentação para Play Store, notificações, fluxos nativos de arquivos, hooks de OCR, base de IAP e scripts de QA.',
-          },
-        ],
-      },
       {
         ...sharedProjects.fintrack,
         category: 'Produtos Full-Stack',
@@ -260,102 +165,6 @@ const portfolioData = {
           {
             title: 'Base full-stack de produto',
             text: 'App mobile com Expo, dashboard web em Next.js, API Express, autenticação JWT, validação com Zod, Prisma, MySQL e SQLite local.',
-          },
-        ],
-      },
-      {
-        ...sharedProjects.etl,
-        category: 'Dados & Automação',
-        short:
-          'Projeto ETL em Python com extração, transformação, carga, testes automatizados, CI e personalização de mensagens com IA generativa.',
-        problem:
-          'Dados brutos de clientes precisam de validação, transformação e saída útil antes de apoiar comunicações personalizadas.',
-        goal:
-          'Demonstrar um fluxo confiável de engenharia de dados com testes, CI e uma camada de personalização assistida por IA.',
-        features: [
-          {
-            title: 'Fluxo ETL estruturado',
-            text: 'Os dados passam por etapas de extração, transformação e carga com separação clara de responsabilidades.',
-          },
-          {
-            title: 'Camada de personalização com IA',
-            text: 'Registros processados podem alimentar mensagens geradas com mais contexto.',
-          },
-          {
-            title: 'Base profissional de QA',
-            text: 'Testes automatizados e GitHub Actions fortalecem o projeto como amostra de engenharia para portfólio.',
-          },
-        ],
-      },
-      {
-        ...sharedProjects.skyline,
-        category: 'Interfaces',
-        short:
-          'Tema OLED de alto contraste para Pegasus Frontend, com navegação limpa, pretos profundos e experiência de mídia com sensação de console.',
-        problem:
-          'Frontends de jogos podem ficar visualmente carregados em telas portáteis e OLED quando layout, contraste e navegação não são bem ajustados.',
-        goal:
-          'Criar um tema refinado, legível e amigável para controle, com aparência nativa para dispositivos OLED e bibliotecas de mídia.',
-        features: [
-          {
-            title: 'Sistema visual pensado para OLED',
-            text: 'Pretos profundos, contraste forte e movimento contido mantêm a interface imersiva sem desperdiçar espaço visual.',
-          },
-          {
-            title: 'Navegação amigável para controle',
-            text: 'A navegação prioriza leitura rápida e movimento previsível pelas coleções de jogos.',
-          },
-          {
-            title: 'Implementação de interface em QML',
-            text: 'O tema usa QML com suporte a JavaScript para construir uma experiência customizada de frontend.',
-          },
-        ],
-      },
-      {
-        ...sharedProjects.windeckos,
-        category: 'Sistemas',
-        short:
-          'Script de workflow para Windows focado em inicialização parecida com console, navegação por controle e compatibilidade com anti-cheat.',
-        problem:
-          'Setups de PC portátil geralmente precisam de uma inicialização mais fluida em estilo console sem perder compatibilidade com jogos de Windows.',
-        goal:
-          'Automatizar uma experiência Windows focada em jogos que inicia de forma limpa em um fluxo pensado para controle.',
-        features: [
-          {
-            title: 'Inicialização em estilo console',
-            text: 'O script busca simplificar o início de sessões de jogo em portáteis e setups conectados à TV.',
-          },
-          {
-            title: 'Compatibilidade em primeiro lugar',
-            text: 'Mantém a base Windows para preservar amplo suporte a jogos e anti-cheat.',
-          },
-          {
-            title: 'Automação enxuta',
-            text: 'Batch scripting mantém a configuração direta, auditável e fácil de adaptar.',
-          },
-        ],
-      },
-      {
-        ...sharedProjects.cofrinho,
-        category: 'Sistemas',
-        short:
-          'Aplicação Java de console que simula um cofrinho multimoedas com fluxos de adicionar, remover, listar e converter para BRL.',
-        problem:
-          'Conceitos de programação orientada a objetos ficam mais claros quando aplicados a um modelo pequeno, mas completo.',
-        goal:
-          'Praticar fundamentos de Java por meio de uma carteira de moedas com herança, coleções, menu e lógica de conversão.',
-        features: [
-          {
-            title: 'Modelo orientado a objetos',
-            text: 'Tipos de moeda e ações da carteira são estruturados com fundamentos de POO em Java.',
-          },
-          {
-            title: 'Fluxo de menu no console',
-            text: 'Usuários podem adicionar, remover, listar e totalizar moedas por uma interface simples de terminal.',
-          },
-          {
-            title: 'Lógica de conversão para BRL',
-            text: 'O app calcula totais em real brasileiro preservando cada entrada de moeda.',
           },
         ],
       },
@@ -407,15 +216,15 @@ const portfolioData = {
     techCategories: [
       {
         title: 'Languages',
-        items: ['JavaScript', 'TypeScript', 'Python', 'Java'],
+        items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'Kotlin'],
       },
       {
         title: 'Front-End',
-        items: ['HTML5', 'CSS3', 'React', 'Vite', 'Tailwind CSS'],
+        items: ['HTML5', 'CSS3', 'React', 'Next.js', 'Vite', 'Tailwind CSS'],
       },
       {
         title: 'Mobile',
-        items: ['React Native', 'Expo', 'NativeWind', 'react-native-svg'],
+        items: ['React Native', 'Expo', 'Android', 'NativeWind', 'react-native-svg'],
       },
       {
         title: 'Back-End & APIs',
@@ -423,38 +232,14 @@ const portfolioData = {
       },
       {
         title: 'Data',
-        items: ['MySQL', 'SQLite', 'Python'],
+        items: ['MySQL', 'SQLite', 'Prisma', 'Python'],
       },
       {
         title: 'Delivery & Design',
-        items: ['VS Code', 'Figma', 'Git', 'GitHub', 'Vercel'],
+        items: ['VS Code', 'Figma', 'Git', 'GitHub', 'Vercel', 'Linux'],
       },
     ],
     projects: [
-      {
-        ...sharedProjects.treasurylegends,
-        category: 'Mobile Apps',
-        short:
-          'A dark-fantasy financial RPG where validated investment receipts become XP, power, missions, achievements, and collectible items.',
-        problem:
-          'Personal finance habits are hard to maintain when progress feels invisible and disconnected from daily motivation.',
-        goal:
-          'Turn investment discipline into a mobile RPG loop with character progression, receipt validation, rewards, analytics, and a publishing-ready foundation.',
-        features: [
-          {
-            title: 'Receipt-to-progression flow',
-            text: 'Document, image, and camera inputs feed a Forge experience that turns validated receipts into in-app progress.',
-          },
-          {
-            title: 'RPG economy and inventory',
-            text: 'Character creation, equipment, rarity tiers, missions, achievements, rewards, and player power systems.',
-          },
-          {
-            title: 'Mobile publishing foundation',
-            text: 'Expo SDK 54, Play Store support docs, notifications, native file flows, OCR hooks, IAP base, and QA scripts.',
-          },
-        ],
-      },
       {
         ...sharedProjects.fintrack,
         category: 'Full-Stack Products',
@@ -503,124 +288,14 @@ const portfolioData = {
           },
         ],
       },
-      {
-        ...sharedProjects.etl,
-        category: 'Data & Automation',
-        short:
-          'Python ETL project with extraction, transformation, loading, automated tests, CI, and generative AI message personalization.',
-        problem:
-          'Raw customer data needs validation, transformation, and useful output before it can support personalized communication.',
-        goal:
-          'Demonstrate a reliable data engineering workflow with tests, CI, and an AI-assisted personalization layer.',
-        features: [
-          {
-            title: 'Structured ETL flow',
-            text: 'Data moves through extraction, transformation, and loading steps with clear separation of responsibilities.',
-          },
-          {
-            title: 'AI personalization layer',
-            text: 'Processed records can feed generated messages for more contextual communication.',
-          },
-          {
-            title: 'Professional QA baseline',
-            text: 'Automated tests and GitHub Actions make the project stronger as a portfolio engineering sample.',
-          },
-        ],
-      },
-      {
-        ...sharedProjects.skyline,
-        category: 'Interfaces',
-        short:
-          'High-contrast OLED theme for Pegasus Frontend with clean navigation, deep blacks, and a console-like media experience.',
-        problem:
-          'Gaming frontends can feel noisy on handheld and OLED screens when layout, contrast, and browsing rhythm are not tuned.',
-        goal:
-          'Design a refined, readable, controller-friendly theme that feels native to OLED devices and media libraries.',
-        features: [
-          {
-            title: 'OLED-first visual system',
-            text: 'Deep blacks, strong contrast, and restrained motion keep the interface immersive without wasting visual space.',
-          },
-          {
-            title: 'Controller-friendly browsing',
-            text: 'Navigation is structured around fast scanning and predictable movement through game collections.',
-          },
-          {
-            title: 'QML interface implementation',
-            text: 'The theme uses QML with JavaScript support to shape a custom frontend experience.',
-          },
-        ],
-      },
-      {
-        ...sharedProjects.windeckos,
-        category: 'Systems',
-        short:
-          'Windows console workflow script focused on SteamOS-like boot behavior, controller-first navigation, and anti-cheat compatibility.',
-        problem:
-          'PC handheld setups often need a smoother console-style startup flow without losing Windows game compatibility.',
-        goal:
-          'Automate a gaming-focused Windows experience that boots cleanly into a controller-first workflow.',
-        features: [
-          {
-            title: 'Console-style startup',
-            text: 'The script targets a simplified boot path for handheld and TV-like gaming sessions.',
-          },
-          {
-            title: 'Compatibility-first approach',
-            text: 'Keeps the Windows base to preserve broad game and anti-cheat support.',
-          },
-          {
-            title: 'Lean automation',
-            text: 'Batch scripting keeps the setup direct, inspectable, and easy to adapt.',
-          },
-        ],
-      },
-      {
-        ...sharedProjects.cofrinho,
-        category: 'Systems',
-        title: 'Multi-Currency Savings Bank',
-        short:
-          'Java console application that simulates a multi-currency savings bank with add, remove, list, and BRL conversion flows.',
-        problem:
-          'Object-oriented programming concepts become clearer when they are tied to a small but complete domain model.',
-        goal:
-          'Practice Java fundamentals through a currency wallet with inheritance, collections, menu flow, and conversion logic.',
-        features: [
-          {
-            title: 'Object-oriented model',
-            text: 'Currency types and wallet actions are structured around Java OOP fundamentals.',
-          },
-          {
-            title: 'Console menu workflow',
-            text: 'Users can add, remove, list, and total currencies through a simple terminal interface.',
-          },
-          {
-            title: 'BRL conversion logic',
-            text: 'The app calculates totals in Brazilian Real while preserving each currency entry.',
-          },
-        ],
-      },
     ],
   },
-};
-
-
-const additionalTypes = {
-  treasurylegends: 'mobile',
-  'etl-ia-generativa-python': 'data',
-  'skyline-oled-pegasus': 'desktop',
-  'windeckos-script': 'desktop',
-  'cofrinho-multimoedas-java': 'desktop',
 };
 
 export function getPortfolioData(language = 'pt') {
   const local = portfolioData[language];
   const profile = copy[language];
-  const projectCategories = {
-    ...profile.filters,
-    data: language === 'pt' ? 'Dados' : 'Data',
-    desktop: 'Desktop',
-  };
+  const projectCategories = profile.filters;
   const projects = catalog.map(entry => {
     const study = local.projects.find(project => project.slug === entry.slug);
     return {
@@ -630,14 +305,9 @@ export function getPortfolioData(language = 'pt') {
       short: entry[language].summary,
       detail: entry[language].detail,
       photoAlt: entry[language].alt,
-      badge: !entry.repo ? profile.private : null,
-      repo: entry.repo ? personal.github + '/' + entry.repo : null,
+      repo: personal.github + '/' + entry.repo,
     };
   });
-  for (const project of local.projects) {
-    if (projects.some(entry => entry.slug === project.slug)) continue;
-    projects.push({ ...project, types: [additionalTypes[project.slug]] });
-  }
   return {
     ...local, projects, projectCategories,
     personal: { ...personal, ...profile },

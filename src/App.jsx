@@ -21,11 +21,14 @@ import {
   Server,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   UserRound,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  SiAndroid,
+  SiKotlin,
+  SiLinux,
+  SiRaspberrypi,
   SiCss,
   SiExpo,
   SiFigma,
@@ -98,7 +101,6 @@ const copy = {
         'Aplicativos, ferramentas de automação e serviços que desenvolvi para resolver problemas do dia a dia.',
       open: 'Abrir estudo de caso de',
     },
-    mockTerminal: ['POST /hooks/lead 201', 'fila notificar-contato', 'tarefa concluída em 84ms', 'deploy: pronto'],
     stack: {
       eyebrow: 'Tecnologias',
       title: 'Minha stack',
@@ -183,7 +185,6 @@ const copy = {
         'Apps, automation tools and services I built to solve everyday problems.',
       open: 'Open case study for',
     },
-    mockTerminal: ['POST /hooks/lead 201', 'queue notify-sales', 'job completed in 84ms', 'deploy status: ready'],
     stack: {
       eyebrow: 'Technologies',
       title: 'My stack',
@@ -245,6 +246,10 @@ const stagger = {
 };
 
 const techIconMap = {
+  Android: SiAndroid,
+  Kotlin: SiKotlin,
+  Linux: SiLinux,
+  'Raspberry Pi': SiRaspberrypi,
   CSS: SiCss,
   CSS3: SiCss,
   Expo: SiExpo,
@@ -716,21 +721,17 @@ function PlanetHeroScene({ ariaLabel }) {
       <div className="planet-fallback" aria-hidden="true"><span /></div>
       <div className="planet-icon-orbit" aria-hidden="true">
         {techOrbit.map((tech, index) => {
-          const orbitAngle = (index / techOrbit.length) * 360;
-
           return (
             <span
               className="planet-orbit-node"
               key={tech.label}
               title={tech.label}
               style={{
-                '--orbit-angle': `${orbitAngle}deg`,
-                '--orbit-angle-end': `${orbitAngle + 360}deg`,
-                '--orbit-counter-angle': `${-orbitAngle}deg`,
-                '--orbit-counter-angle-end': `${-(orbitAngle + 360)}deg`,
+                color: tech.color,
+                '--phase': -index / techOrbit.length - 0.014,
               }}
             >
-              <span className={`planet-orbit-icon ${getTechTone(tech.label)}`}>
+              <span className="planet-orbit-icon">
                 <TechGlyph label={tech.label} className="size-7" />
                 {tech.label === 'React Native' && <Smartphone aria-hidden="true" className="native-mark" />}
               </span>
@@ -796,18 +797,13 @@ function ProjectCard({ project, onOpenProject, t }) {
         onClick={() => onOpenProject(project)}
         aria-label={`${t.projects.open} ${project.title}`}
       />
-      <ProjectPreview project={project} t={t} />
+      <Mockup project={project} t={t} />
       <div className="relative z-10 p-2 pt-4">
         <div className="mb-2 flex items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <p className="rounded-full border border-white/10 bg-black/25 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-red-200">
               {project.category}
             </p>
-            {project.badge && (
-              <p className="rounded-full border border-red-300/25 bg-red-300/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-red-100">
-                {project.badge}
-              </p>
-            )}
           </div>
           <ArrowUpRight className="size-4 text-slate-300 transition group-hover:text-white" aria-hidden="true" />
         </div>
@@ -825,173 +821,6 @@ function ProjectCard({ project, onOpenProject, t }) {
         </div>
       </div>
     </motion.article>
-  );
-}
-
-function ProjectPreview({ project, t }) {
-  const { preview: type, title } = project;
-  if (project.desktop || project.mobile || project.photo) {
-    return <Mockup project={project} t={t} />;
-  }
-
-  return (
-    <div className={`project-preview project-preview-${type}`}>
-      <div className="preview-glow" />
-      {type === 'dashboard' && <DashboardMockup />}
-      {type === 'mobile' && <MobileMockup />}
-      {type === 'code' && <CodeMockup />}
-      {type === 'finance' && <FinanceMockup />}
-      {type === 'game' && <GameMockup />}
-      {type === 'portfolio' && <PortfolioMockup />}
-      {type === 'terminal' && <TerminalMockup lines={t.mockTerminal} />}
-      <span className="sr-only">{title}</span>
-    </div>
-  );
-}
-
-function DashboardMockup() {
-  return (
-    <div className="mock-window">
-      <div className="mock-sidebar">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <span key={index} />
-        ))}
-      </div>
-      <div className="mock-dashboard">
-        <div className="mock-topline" />
-        <div className="mock-chart">
-          {Array.from({ length: 9 }).map((_, index) => (
-            <span key={index} style={{ height: `${22 + ((index * 13) % 48)}%` }} />
-          ))}
-        </div>
-        <div className="mock-donut">
-          <BarChart3 className="size-7 text-red-100" aria-hidden="true" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MobileMockup() {
-  return (
-    <div className="phone-frame">
-      <div className="phone-notch" />
-      <div className="phone-pill" />
-      <div className="phone-card hot" />
-      <div className="phone-list">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <span key={index} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function CodeMockup() {
-  return (
-    <div className="code-window">
-      <div className="window-dots">
-        <span />
-        <span />
-        <span />
-      </div>
-      {[
-        'const pipeline = createFlow({',
-        '  source: "github/raw-data",',
-        '  transform: normalizeRows,',
-        '  output: warehouse.table',
-        '});',
-        'await pipeline.run();',
-      ].map((line) => (
-        <p key={line}>{line}</p>
-      ))}
-    </div>
-  );
-}
-
-function FinanceMockup() {
-  return (
-    <div className="finance-scene">
-      <div className="network-lines" />
-      <div className="phone-frame finance-phone">
-        <div className="phone-notch" />
-        <div className="finance-balance" />
-        <div className="finance-chart">
-          {Array.from({ length: 7 }).map((_, index) => (
-            <span key={index} style={{ height: `${24 + index * 8}%` }} />
-          ))}
-        </div>
-        <div className="finance-actions">
-          <span />
-          <span />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function GameMockup() {
-  return (
-    <div className="game-scene">
-      <div className="game-aura" />
-      <div className="game-phone">
-        <div className="phone-notch" />
-        <div className="game-hero-orb">
-          <Sparkles className="size-7 text-red-100" aria-hidden="true" />
-        </div>
-        <div className="game-stat-row">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="game-battle-row">
-          <ShieldCheck className="size-5 text-red-100" aria-hidden="true" />
-          <BadgeCheck className="size-5 text-red-100" aria-hidden="true" />
-        </div>
-      </div>
-      <div className="game-runes">
-        <span />
-        <span />
-        <span />
-      </div>
-    </div>
-  );
-}
-
-function PortfolioMockup() {
-  return (
-    <div className="portfolio-browser">
-      <div className="window-dots">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="portfolio-title" />
-      <div className="portfolio-hero-line" />
-      <div className="portfolio-grid">
-        <span />
-        <span />
-        <span />
-      </div>
-    </div>
-  );
-}
-
-function TerminalMockup({ lines }) {
-  return (
-    <div className="terminal-window">
-      <div className="window-dots">
-        <span />
-        <span />
-        <span />
-      </div>
-      {lines.map((line, index) => (
-        <p key={line}>
-          <span>$</span> {line}
-          {index === 3 && <i />}
-        </p>
-      ))}
-    </div>
   );
 }
 
@@ -1311,9 +1140,7 @@ function CaseStudy({ project, projects, onHome, onOpenProject, t }) {
       <div className="case-layout grid grid-cols-1 gap-6 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="space-y-6">
           <div className="case-panel overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-5 backdrop-blur-xl">
-            {project.desktop || project.mobile
-              ? <Mockup project={project} t={t} detail />
-              : <ProjectPreview project={project} t={t} />}
+            <Mockup project={project} t={t} detail />
             <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-red-300">{t.caseStudy.eyebrow}</p>
             <h1 tabIndex={-1} className="mt-3 text-4xl font-black tracking-tight text-white sm:text-5xl">
               {project.title}
@@ -1441,6 +1268,8 @@ function SectionTitle({ eyebrow, title, text, centered = false }) {
 function getTechTone(label) {
   const normalized = label.toLowerCase();
 
+  if (normalized === 'kotlin') return 'tech-tone-violet';
+  if (normalized === 'android') return 'tech-tone-green';
   if (normalized.includes('javascript') || normalized.includes('npm')) return 'tech-tone-yellow';
   if (normalized.includes('typescript') || normalized.includes('css') || normalized.includes('mysql') || normalized.includes('qml') || normalized.includes('next')) return 'tech-tone-blue';
   if (normalized.includes('python') || normalized.includes('react') || normalized.includes('tailwind') || normalized.includes('native') || normalized.includes('svg')) return 'tech-tone-cyan';

@@ -1,6 +1,6 @@
 export const personal = {
   name: 'Jonatha Figueiredo',
-  email: 'jon.setup.comercial@gmail.com',
+  email: 'odevfigueiredo@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jonathafigueiredo/',
   github: 'https://github.com/odevfigueiredo',
 };
@@ -8,7 +8,7 @@ export const personal = {
 export const projects = [
   {
     slug: 'survivalserver', title: 'Survival Server', repo: 'SurvivalServer',
-    types: ['infra', 'web'], tech: ['Python', 'Linux', 'Raspberry Pi', 'SQLite'],
+    types: ['infra', 'web'], tech: ['Python', 'Linux', 'Raspberry Pi', 'SQLite', 'JavaScript', 'HTML5', 'CSS3'],
     desktop: 'survival-desktop.png', mobile: 'survival-mobile.png', photo: 'survival',
     color: '#793039',
     pt: {
@@ -24,7 +24,7 @@ export const projects = [
   },
   {
     slug: 'wikiai', title: 'WikiAI Offline', repo: 'WikiAIOffline',
-    types: ['mobile', 'web'], tech: ['Kotlin', 'Android', 'ZIM'],
+    types: ['mobile', 'web'], tech: ['Kotlin', 'Android', 'ZIM', 'JavaScript', 'HTML5', 'CSS3'],
     desktop: 'wiki-desktop.webp', mobile: 'wiki-mobile.webp', photo: 'wiki',
     color: '#225666',
     pt: {
@@ -40,7 +40,7 @@ export const projects = [
   },
   {
     slug: 'arca', title: 'Arca Offline', repo: 'ArcaOffline',
-    types: ['mobile', 'web'], tech: ['Android', 'Java', 'HTTP'],
+    types: ['mobile', 'web'], tech: ['Android', 'Java', 'HTTP', 'JavaScript', 'HTML5', 'CSS3'],
     desktop: 'arca-desktop.png', mobile: 'arca-mobile.png', color: '#414559',
     pt: {
       summary: 'Cofre de documentos e contatos com acesso offline.',
@@ -94,7 +94,7 @@ export const projects = [
   },
   {
     slug: 'financequest', title: 'Finance Quest', repo: 'financequest',
-    types: ['mobile'], tech: ['JavaScript', 'React Native', 'Expo'],
+    types: ['mobile'], tech: ['JavaScript', 'React Native', 'Expo', 'React'],
     mobile: 'financequest.png', color: '#055344',
     pt: {
       summary: 'Educação financeira com missões e evolução de personagem.',
@@ -116,20 +116,6 @@ export const projects = [
     en: {
       summary: 'Manual SOS signals using the Android flashlight, display and audio.',
       detail: 'I brought signal controls and GPS coordinates together in one place. Phone shortcuts open the dialer and leave the call to the user. The app does not contact emergency services.',
-    },
-  },
-  {
-    slug: 'centavento', title: 'Centavento', photo: 'centavento',
-    types: ['mobile', 'desktop'], tech: [], color: '#57412f',
-    pt: {
-      summary: 'Finanças pessoais para celular e computador.',
-      detail: 'Estou desenvolvendo o Centavento para organizar as finanças do dia a dia no celular e no computador. Por enquanto, o projeto é privado e ainda não tem versão pública para download.',
-      alt: 'Caderno de orçamento, celular e recibos em uma mesa',
-    },
-    en: {
-      summary: 'Personal finance for phones and computers.',
-      detail: 'I’m building Centavento to organize day-to-day finances on phones and computers. The project is still private and there is no public download yet.',
-      alt: 'A budget notebook, phone and receipts on a table',
     },
   },
 ];

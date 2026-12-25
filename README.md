@@ -8,7 +8,7 @@ Desenvolvo aplicações web e mobile, automatizo tarefas e crio serviços para r
 
 ## Desenvolvimento
 
-O site usa React, Vite, Tailwind CSS, Framer Motion e fontes locais. O planeta em Three.js tem uma esfera texturizada, um anel luminoso e oito ícones projetados a partir do plano do anel. Sem WebGL 2, a página mantém a órbita em CSS. A preferência do sistema por movimento reduzido pausa a órbita.
+O site usa React, Vite, Tailwind CSS, Framer Motion e fontes locais. O planeta em Three.js tem uma esfera texturizada, um anel luminoso e 14 ícones em órbita. A profundidade da esfera oculta os ícones quando passam atrás dela. Sem WebGL 2, a página mantém a órbita em CSS. A preferência do sistema por movimento reduzido pausa a órbita.
 
 Para trabalhar no projeto com Node.js 24 e npm, execute os comandos a seguir.
 
@@ -29,7 +29,7 @@ npm test
 
 O Playwright abre o build local na porta 4391 com o prefixo do GitHub Pages. Feche outra prévia do Vite antes de executar os testes ou defina `TEST_URL` com a URL completa de uma prévia já aberta, incluindo a barra final. Para executar apenas no Chromium, use `npm test -- --project=chromium`.
 
-Os testes cobrem sete larguras de tela, a cena em WebGL, o modo sem WebGL, a preferência por movimento reduzido, a troca de idioma, o teclado, o histórico, os filtros e os 14 projetos. A suíte também verifica a acessibilidade com axe-core e intercepta o envio do formulário para que os testes não enviem e-mails.
+Os testes cobrem sete larguras de tela, a cena em WebGL, o modo sem WebGL, a preferência por movimento reduzido, a troca de idioma, o teclado, o histórico, os filtros e os oito projetos com capturas reais. A suíte também verifica a acessibilidade com axe-core e intercepta o envio do formulário para que os testes não enviem e-mails.
 
 ## Conteúdo e publicação
 
@@ -43,4 +43,4 @@ Os testes cobrem sete larguras de tela, a cena em WebGL, o modo sem WebGL, a pre
 
 ## Contato
 
-[jon.setup.comercial@gmail.com](mailto:jon.setup.comercial@gmail.com)
+[odevfigueiredo@gmail.com](mailto:odevfigueiredo@gmail.com)
